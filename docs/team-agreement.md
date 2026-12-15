@@ -42,15 +42,14 @@ first task: reserve a seat at an event.
 
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository | TODO: name | TODO: name |
-| Content model and data | TODO: name | TODO: name |
-| The informational task | TODO: name | TODO: name |
-| The transactional task | TODO: name | TODO: name |
-| Design and accessibility | TODO: name | TODO: name |
-| Research and testing | TODO: name | TODO: name |
+| Releases and repository |  Senne De Rouck |  Jana De Rouck |
+| Content model and data |  Jana De Rouck | Senne De Rouck |
+| The informational task | Keanu Geenens | Jana De Rouck |
+| The transactional task | Keanu Geenens | Jana De Rouck |
+| Design and accessibility | Senne De Rouck | Jana De Rouck |
+| Research and testing | Senne De Rouck | Keanu Geenens |
 
-- **How we share the roles:** TODO: "As the course's default for our team size", or how you do it differently, and why
-
+- **How we share the roles:** Because we are a team of three, each person has 4 roles.
 ## How we communicate
 
 <table width="100%"><tr></tr><tr><td>
@@ -64,10 +63,10 @@ chat.
 
 </td></tr></table>
 
-- **Where we talk:** TODO: a chat, a call, in person
-- **How quickly we answer a teammate:** TODO:
-- **When and how long we meet:** TODO:
-- **Where we write down what we agreed:** TODO:
+- **Where we talk:**  in person
+- **How quickly we answer a teammate:** within 24 hours 
+- **When and how long we meet:** 2 afternoons 
+- **Where we write down what we agreed:** In our group chat
 
 ## How we decide
 
@@ -81,10 +80,10 @@ team. If we cannot agree in one meeting, the role holder decides and writes a de
 
 </td></tr></table>
 
-- **What a role holder decides alone:** TODO:
-- **What needs the pair:** TODO:
-- **What needs the whole team:** TODO:
-- **How we settle a disagreement, and when we write a decision record:** TODO:
+- **What a role holder decides alone:** Small copy edits, styling details, and everyday tasks within their assigned roles, as long as they keep the team updated in the chat.
+- **What needs the pair:** Schema changes, migrations, page layouts, and implementation choices for their shared task or content model.
+- **What needs the whole team:** Changes to the site's core scope (`docs/brief.md`), user tasks (`docs/requirements.md`), navigation structure, or changes to this team agreement.
+- **How we settle a disagreement, and when we write a decision record:** We discuss both options in our weekly meeting (max 15 minutes); if we cannot reach consensus, the role holder decides and documents the choice in the relevant file under `docs/decisions/`.
 
 ## When a pull request is done
 
@@ -109,7 +108,7 @@ The author of a pull request merges it when all of this is true:
 
 We ask a teammate for a review when the author is not sure of a change.
 
-TODO: keep this list or change it, add your own rules, then delete this line.
+
 
 ## The AI note
 
@@ -129,7 +128,7 @@ Every pull request has the section *AI note: what I asked AI, and what I checked
 heading. The note is one or two lines and has two parts: *What I asked AI* and *What I checked*. When
 no AI tool was used, the note says "No AI used".
 
-- **How we check what an AI tool wrote before we use it:** TODO:
+- **How we check what an AI tool wrote before we use it:** We read every generated line, check that it matches our StudieHub collections and TypeScript types, run `npm test`, `npm run typecheck`, and `npm run lint` locally, and verify the behavior in the browser on `localhost:3000` or the Vercel preview before committing.
 
 ## When someone stops contributing
 
@@ -145,9 +144,9 @@ and update this agreement.
 
 </td></tr></table>
 
-- **What counts as stopping for us:** TODO: for example no answer for a number of days, or a task left open after its date
-- **What the pair does first:** TODO:
-- **What the whole team does next:** TODO: with a new task and a date
+- **What counts as stopping for us:** not replying for one week.
+- **What the pair does first:** Contact their partner.
+- **What the whole team does next:** Set up a meeting.
 - **How we record what happened:** We change this agreement when we share the roles or the work again.
 
 ## Agreed by
@@ -164,7 +163,7 @@ member. Update the agreement when a member leaves or joins, or when the roles ch
 
 | Member | Date |
 | --- | --- |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
+| Senne De Rouck| 15/12/2027 |
+| Jana De Rouck| 15/12/2027 |
+| Keanu Geenens | 15/12/2027 |
+
