@@ -1,5 +1,5 @@
 # Project brief
-
+Written by Senne (research and testing and design and accessibility), with Keanu (informational and transactional tasks) and Jana (content model and data) — Team 28.
 The short description of your site: who it is for and what it does. Its reader has never seen your
 site, so write what a stranger needs to understand it. Keep the brief
 to one page; the details belong in `docs/requirements.md`.
