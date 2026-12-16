@@ -1,5 +1,6 @@
 For teams; a learner working alone can delete this file.
-
+Written by Senne (design and accessibility), with Keanu (informational and transactional tasks) and Jana (content model and data) — Team 28.
+ 
 # Design rationale
 
 Why your site looks and behaves the way it does. It is read by whoever changes the design later, so
@@ -34,8 +35,10 @@ on the event's page, under the seats left, so that the user sees both at once.
 
 </td></tr></table>
 
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
-- **What we changed between them:** TODO:
+- **Our sketches:**
+![Home page and study room page sketched at phone width](./sketch-phone.jpg)
+![Study room detail page sketched at laptop width](./sketch-laptop.jpg)
+- **What we changed between them:** Other location
 
 ## Palette and type
 
@@ -53,15 +56,22 @@ Contrast Checker. We chose a warm background because the library's own posters u
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| `--color-bg` (`#f8f6f2`, soft off-white) | Page background | 
+| `--color-surface` (`#ffffff`, white) | Study room cards, form fields and sticky booking sidebar | 
+| `--color-surface-muted` (`#e5e7eb`, light grey) | Disabled **Full** time slot buttons and subtle borders | 
+| `--color-text` (`#1f2933`, dark slate) | Body text, headings, form labels and **Full** badge text | | `--color-primary` (`#3f5e73`, slate blue) | Primary buttons, active navigation link and inline links | 
+| `--color-accent`(`#c98a2e`, warm amber) | Visible keyboard focus outline and subtle highlights |
+ 
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
+| `#1f2933` (dark slate) | `#f8f6f2` (soft off-white) | Verify in tool (target: >= 4.5:1) | WebAIM Contrast Checker | 
+| `#1f2933` (dark slate) | `#ffffff` (white) | Verify in tool (target: >= 4.5:1) | WebAIM Contrast Checker | 
+| `#1f2933` (dark slate) | `#e5e7eb` (light grey, **Full** label) | Verify in tool (target: >= 4.5:1) | WebAIM Contrast Checker | 
+| `#ffffff`(white) | `#3f5e73` (slate blue button) | Verify in tool (target: >= 4.5:1) | WebAIM Contrast Checker |
 
-- **Our fonts and sizes:** TODO:
-- **Why these colours and fonts fit our users:** TODO:
+- **Our fonts and sizes:** Clean sans-serif typeface for body text (`1rem` / 16px, line height `1.5–1.6`) with clearly scaled headings (`h1` largest for page titles, `h2` for main sections such as *Available Time Slots* and *Facilities*).
+- **Why these colours and fonts fit our users:** The palette is taken directly from the StudieHub logo (slate blue, warm amber and muted off-white). It feels calm and focused rather than noisy, which suits students looking for a quiet study room in Ghent. High-contrast body text and readable sizes make opening hours, rules and slot availability easy to scan quickly on a phone between classes.
 
 ## Layout at phone and laptop width
 
@@ -77,8 +87,12 @@ laptop, the cards are three in a row and the filters stay visible on the left.
 
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Home (`/`) | Single column: StudieHub logo and menu button at the top, hero headline, quick buttons to Study rooms and Facilities, and stacked study room cards. | Full top navigation bar (`Home`, `Study rooms`, `Facilities`, `About`, `Contact`), wide hero section and study room cards arranged in a row. | 
+| Study rooms (`/study-rooms`) | One column of study room cards with location, opening hours and facility tags stacked vertically. | Responsive multi-column grid of study room cards so students can compare locations and hours side by side. | 
+| Study room detail (`/study-rooms/<slug>`) | Single column: room title and location, full-width time slot buttons above the booking form, followed by facilities, quiet-study rules and "What to bring". | Two-column layout: room photo, facilities, quiet-study rules and "What to bring" on the left; sticky sidebar with time slots and the booking form on the right so users never have to scroll back up. | 
+| Facilities (`/facilities`) and detail (`/facilities/<slug>`) | Stacked list of facility cards; on a facility page, matching study rooms appear in one column. | Grid of facility cards; on a facility page, description at the top and matching study rooms in a clean grid below. | 
+| About (`/about`), Contact (`/contact`) and Privacy (`/privacy`) | Readable single column with comfortable line spacing and padding. | Centered reading column (no overly wide lines of text) for easy scanning. |
+has context menu
 
 ## The principles we applied
 
@@ -102,9 +116,12 @@ events list and on each event's page.
 
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Visibility of system status (Nielsen's first heuristic) | Every time slot shows the exact number of seats left (for example `4 seats left`, `2 seats left` or `FULL`), and the submit button updates while saving. | Study room detail page (`/study-rooms/<slug>`) and the booking form. | 
+| Error prevention (Nielsen's fifth heuristic) | Full time slots are disabled and cannot be selected, and required fields (`Name`, `Test E-mail`) are clearly distinguished from the optional `Note` field. | Booking form on `/study-rooms/<slug>`. | 
+| Fitts's Law | On phone width, every available time slot and the booking submit button span the full width with generous vertical padding so they are easy to tap with one hand. | Study room detail page (`/study-rooms/<slug>`). | 
+| Signifiers | Available time slots clearly look like clickable buttons. Full slots show the text label **Full** on a muted background and are no longer interactive — colour is never the only signal. | Time slots list on `/study-rooms/<slug>`. | 
+| Recognition rather than recall (Nielsen's sixth heuristic) | Every form input keeps a visible label above it (never relying on placeholder text alone), and the room's facilities and "What to bring" list stay visible alongside the booking form on laptop width. | Booking form on `/study-rooms/<slug>`. |
+ 
 
 ## Forms and feedback
 
@@ -125,17 +142,18 @@ event is full, the event now shows "Full", and the name and e-mail address stay 
 
 </td></tr></table>
 
-**Form:** TODO: the name of the form, and the page it is on
+**Form:** Study room booking form on `/study-rooms/<slug>`
 
 | State | What the user sees |
 | --- | --- |
-| Empty | TODO: |
-| Pending | TODO: |
-| Invalid | TODO: |
-| Full | TODO: |
-| Failed | TODO: |
-| Repeated | TODO: |
-| Saved | TODO: |
+| Empty | All time slots listed (full ones marked **Full** and disabled), followed by **Name** (required), **Test E-mail** (required) and **Note** (optional). Every field has a visible label. | 
+| Pending | The submit button changes to *"Saving your booking…"* and is disabled until the answer comes back, preventing double clicks. | 
+| Invalid | If a required field is empty or the e-mail address is missing an `@`, a clear message appears next to that field explaining what to fix. Everything the user typed stays in the form. | 
+| Full | If the chosen time slot filled up while the user was typing, the booking is refused with a message saying the slot is now full and to choose another open slot. The slot list updates to show **Full**, while the typed name, e-mail and note stay. | 
+| Failed | The message states honestly that the booking was not saved and invites the user to try again; everything typed stays. If no answer comes back at all, the page states that it cannot tell whether the booking was saved and that pressing the button again will not book twice. | 
+| Repeated | Sending the same form twice (by a double click or retry) saves only one booking. | 
+| Saved | Redirects to `/study-rooms/<slug>/booked` with the confirmation: *"Your booking is saved. This is a practice project: use made-up details; no one will contact you."* |
+ 
 
 ## What makes it our own
 
@@ -149,5 +167,5 @@ first. We kept the starter's form layout, because most of our users reserve on a
 
 </td></tr></table>
 
-- **What differs from the starter:** TODO: layout, fonts, images, words
-- **What we kept from the starter, and why it fits our users:** TODO:
+- **What differs from the starter:** Beyond the StudieHub colour palette, we added our custom StudieHub logo (`studiehub-logo.png`) in the header and favicon, rewrote all copy for quiet student study spaces in Ghent, renamed clinics/workshops to **Study rooms** and **Facilities** with a public two-way many-to-many link (`/study-rooms/<slug>` ↔ `/facilities/<slug>`), and moved the time slots above the rules on mobile with a sticky booking sidebar on laptop. 
+- **What we kept from the starter, and why it fits our users:** We kept the clean single-column form layout and the clear confirmation page pattern because students reserving a desk on a phone need a fast, predictable flow without extra steps or account creation.
