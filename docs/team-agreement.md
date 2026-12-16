@@ -1,5 +1,5 @@
 For teams; a learner working alone can delete this file.
-
+Written by Senne (research and testing and design and accessibility), with Keanu (informational and transactional tasks) and Jana (content model and data) — Team 28.
 # Team agreement
 
 How your team works together. Every member reads it at the start, and you read it again when something
