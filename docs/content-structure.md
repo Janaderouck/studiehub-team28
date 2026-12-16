@@ -84,7 +84,9 @@ event's page lists its speakers, and each speaker's page lists their events.
 | TimeSlots and Bookings | One-to-many (each booking is for one time slot) |
 | StudyRooms and Facilities | Many-to-many (a study room has several facilities, and a facility belongs to several study rooms) |
 - **Our many-to-many:** StudyRooms and Facilities — each study room page (`/study-rooms/<slug>`) lists and links its facilities, and each facility page (`/facilities/<slug>`) lists and links every study room that offers it.
-- **Our drawing:** ![Our content model](content-model.jpg)
+- **Our drawing:**
+
+![Our content model](./content-model.jpg)
 
 ## Sitemap
 
