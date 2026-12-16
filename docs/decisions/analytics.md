@@ -26,8 +26,8 @@ many people who open an event's page go on to reserve a seat (requirement R1).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Do we measure how the site is used, and with which tool?
+- **The need or requirement behind it:** We want to see whether students visit the study rooms list, open individual study room pages and reach the booking confirmation page (supporting requirements R1 and R6 from D2), without collecting personal data or adding a cookie banner.
 
 ## Options considered
 
@@ -45,8 +45,9 @@ opens an event's page.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No analytics | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No analytics | Complete simplicity, zero data collected and no external tool to configure. | €0 and 0 setup time, but we cannot see which study room pages or facilities students actually visit. | 
+| Vercel Web Analytics | Anonymized, aggregated page views inside our existing Vercel dashboard, with no cookies and no second account to manage. | Free on the Vercel Hobby plan (50,000 events/month included, 1 month reporting window). About 10 minutes to enable and verify. | 
+| Matomo (self-hosted or cloud) | Detailed reports, funnels and full data ownership. | Requires hosting and maintaining a separate Matomo server (or paying for Matomo Cloud) — far more time and complexity than a small student project needs. |
 
 ## The decision
 
@@ -63,10 +64,12 @@ the browser's Network tab open, and saw the request named `view` that records a 
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** We chose Vercel Web Analytics.
+- **What we installed, and where its settings are:** To switch it on, set `NEXT_PUBLIC_ANALYTICS=vercel` in Vercel's environment variables and click **Enable** on the project's **Analytics** tab (see `src/lib/analytics.ts`). 
+ 
+- **How we checked that it does what we expected:** Once enabled, we will open the live StudieHub site with the browser's Network tab open, perform a page load (and our primary task), and verify that the analytics request fires and appears in Vercel's Analytics dashboard. 
+- **Who took part in the decision:** Senne (releases and repository, research and testing, design and accessibility), Jana (content model and data) and Keanu (informational and transactional tasks).
+ 
 
 ## Why
 
@@ -81,8 +84,12 @@ will answer our question.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:**
+ - It requires no second account and no extra code beyond the starter's existing `NEXT_PUBLIC_ANALYTICS` switch, because StudieHub is already deployed on Vercel.
+ - Vercel's documentation confirms that the Hobby plan is free with 50,000 events per month included and that Hobby teams are not billed for extra usage; collection pauses after a 3-day grace period instead.
+ - Vercel Web Analytics stores only anonymized data for aggregated statistics and does not use cookies, which matches our privacy requirement (R6). 
+- **What this evidence cannot tell us:** Documentation cannot tell us whether aggregated page views alone will be enough to understand *why* students leave before booking a study room, or how many visitors actually drop off between viewing a room and submitting the form. We will pair this with direct usability testing (D6).
+ 
 
 ## Consequences
 
@@ -96,11 +103,10 @@ leave the tool, we remove the setting and switch Analytics off in Vercel.
 
 </td></tr></table>
 
-- **Its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO: what you cannot learn, and what the free plan leaves out
-- **How we could leave the tool later:** TODO:
-- **The data it collects about our users, and whether it needs a cookie banner:** TODO:
+- **Its cost in money and in time:** €0 on the Vercel Hobby plan (50,000 events/month included, 1 month reporting window) and about 10–15 minutes to enable and verify. On a Pro plan, events cost $0.03 per 1,000 events, and Web Analytics Plus is an optional $10/month per team add-on.
+- **Who maintains it:** Senne (releases and repository) keeps the setting active in Vercel and checks that `/privacy` stays up to date.
+- **What we give up:** We give up long-term historical retention beyond 1 month on Hobby and detailed individual session tracking or custom booking-funnel reports without upgrading to Pro/Plus. If the Hobby limit is reached, collection pauses after a 3-day grace period and can resume after 7 days.
+- **How we could leave the tool later:** Remove or clear `NEXT_PUBLIC_ANALYTICS` in Vercel's environment variables and toggle Analytics off in the Vercel project dashboard. - **The data it collects about our users, and whether it needs a cookie banner:** It collects only minimal, anonymized data for aggregated statistics (no cookies and no personal details such as names or e-mail addresses from the booking form). Because no cookies are set, no cookie banner is needed — though we will still document this transparently on `/privacy`.
 
 ## Facts read on
 
@@ -115,7 +121,10 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| Pricing for Web Analytics – Vercel | https://vercel.com/docs/analytics/limits-and-pricing | 16 December 2026 | 
+| Vercel Hobby Plan – Vercel | https://vercel.com/docs/plans/hobby | 16 December 2026 | 
+| Vercel Web Analytics – Overview | https://vercel.com/docs/analytics | 16 December 2026|  
+| Privacy and Compliance – Web Analytics – Vercel | https://vercel.com/docs/analytics/privacy-policy | 16 December 2026 |
 
 ## Review when
 
@@ -129,4 +138,4 @@ because the free plan cannot answer that.
 
 </td></tr></table>
 
-TODO: when to review it.
+We will review this decision when StudieHub needs more than 1 month of analytics history, exceeds 50,000 events per month, or needs to measure exact conversion rates from each study room page to saved bookings.
