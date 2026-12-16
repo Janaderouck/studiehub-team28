@@ -25,8 +25,8 @@ a seat need to find the building (requirement R4).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Do we show an interactive map of where to find StudieHub on the Contact page, and from which service? 
+- **The need or requirement behind it:** Students booking a study room in Ghent need to find the building quickly before their time slot starts (supporting the informational task and requirement R4/R5 from D2). We need to choose a simple, free map solution before finishing our Contact page.
 
 ## Options considered
 
@@ -52,8 +52,10 @@ no data to anyone, but a user must look up the way in another app.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No integration | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No integration | The campus address as plain text on `/contact`, zero external requests and nothing to maintain. | €0 and 0 setup time, but students have to copy the address and look up the location in another app. | 
+| OpenStreetMap (embedded iframe) | An interactive map with a marker right on `/contact` and a link to open the full map on its own page, with no account or API key required. | €0 and about 10 minutes to add via recipe R11. Uses volunteer-run servers with no service-level guarantee (SLA), and loads an external iframe that receives each visitor's IP address. | 
+| Cal.com (booking calendar) | An external scheduling widget for appointments. | Extra third-party account and unnecessary overlap, since StudieHub already has its own built-in booking form and time slots stored in our database. | 
+| Resend (confirmation e-mails) | Automated e-mail confirmations after booking. | Requires an external account, API key and domain verification, and our practice project explicitly uses made-up test e-mail addresses with no real e-mails sent. |
 
 ## The decision
 
@@ -70,10 +72,10 @@ laptop: the map shows the marker on the library.
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** We chose an embedded map from OpenStreetMap on the Contact page (`/contact`).
+- **What we installed, and where its settings are:** Once added (following recipe R11), the `<iframe>` code and fallback link live directly in `src/app/(site)/contact/page.tsx`with the `bbox` and `marker` coordinates for our Ghent location (no API key or extra environment variables needed). 
+- **How we checked that it does what we expected:** Once deployed, we will open `/contact` on the live site on both a phone and a laptop, confirm that the map shows the marker on the right location in Ghent, and verify that the fallback link below the map opens the same place on `openstreetmap.org`. -
+- **Who took part in the decision:** Senne (releases and repository, design and accessibility), Jana (content model and data) and Keanu (informational and transactional tasks).
 
 ## Why
 
@@ -88,8 +90,11 @@ us how many users would look at a map.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:**
+  - OpenStreetMap's `Share → HTML` embed needs no account, no API key and no extra dependencies, keeping our codebase simple and easy to maintain.
+  - OpenStreetMap data is free for educational and personal projects under the Open Database License (ODbL), as long as OpenStreetMap contributors are credited (the embed includes attribution automatically).
+  - It is directly supported by the course's suggested integration list and recipe R11. - **What this evidence cannot tell us:** OpenStreetMap's documentation cannot tell us how many students actually use the embedded map instead of tapping the address or opening a navigation app on their phone. We will watch how users find the location during our usability test (D6).
+ 
 
 ## Consequences
 
@@ -103,12 +108,11 @@ privacy page says so. When the service is down, the page still shows the address
 
 </td></tr></table>
 
-- **The accounts it needs, and its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO:
-- **How we could leave the service later:** TODO:
-- **The personal data that leaves our site, and whether it needs a cookie banner:** TODO:
-- **What happens to our site when the service is down:** TODO:
+- **The accounts it needs, and its cost in money and in time:** No account and €0. About 10–15 minutes to embed the iframe in `src/app/(site)/contact/page.tsx` and update `/privacy`.
+- **Who maintains it:** Senne (releases and repository) and Keanu (informational task) check that the marker coordinates and `/privacy` notice stay accurate.
+- **What we give up:** We give up custom styling and a service-level guarantee (SLA), because OpenStreetMap's default servers are donation-funded with fair-use limits for high-traffic or commercial sites. - **How we could leave the service later:**Delete the `<iframe>` and map link from `src/app/(site)/contact/page.tsx` (leaving the address as plain text) and remove the OpenStreetMap note from `/privacy`.
+- **The personal data that leaves our site, and whether it needs a cookie banner:** When `/contact` loads, the browser requests the map from `openstreetmap.org`, which receives each visitor's IP address and basic browser request headers. We state this clearly on `/privacy`. No cookies are needed for our own site, and the iframe is set to `loading="lazy"` so it only loads when a visitor scrolls to it.
+- **What happens to our site when the service is down:** The rest of `/contact` still works normally and displays the campus address, opening hours and e-mail as plain text, along with the fallback link.
 
 ## Facts read on
 
@@ -123,7 +127,7 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| Using OpenStreetMap – OpenStreetMap Wiki | https://wiki.openstreetmap.org/wiki/Using_OpenStreetMap | 16 December 2026 | | Export (Embeddable HTML) – OpenStreetMap Wiki | https://wiki.openstreetmap.org/wiki/Export | 16 December 2026 |
 
 ## Review when
 
@@ -136,4 +140,5 @@ enough.
 
 </td></tr></table>
 
-TODO: when to review it.
+We will review this decision when StudieHub changes location in Ghent, when traffic outgrows OpenStreetMap's fair-use policy, or when the embedded map stops loading on the live site.
+ 
