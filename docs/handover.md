@@ -1,5 +1,6 @@
 # Hand-over
-
+Written by Senne (releases and repository, research and testing, design and accessibility), with Jana (content model and data) and Keanu (informational and transactional tasks) — Team 28.
+ 
 Everything the next owner of this site needs. Never write a
 password, a secret or a connection string in this file.
 
@@ -17,7 +18,7 @@ In a team, write under the title who wrote this document, by first name or GitHu
 
 ## Who owns what
 
-<table width="100%"><tr></tr><tr><td>
+<table width="100%"><tr></tr><tr><td>We will review this decision when StudieHub changes location in Ghent, when traffic outgrows OpenStreetMap's fair-use policy, or when the embedded map stops loading on the live site.
 
 **Guidance.** Start with where everything is. Then fill in the first table: for each service, the
 name of the account that owns it. Secrets stay in Vercel's settings and in `.env.local` on your own
@@ -28,16 +29,24 @@ repository must be transferred to the library before that member leaves.
 
 </td></tr></table>
 
-- **Live site:** TODO: its address
-- **Repository:** TODO: its address
-- **Admin screen:** TODO: its address
+- **Live site:** `https://studiehub-groupproject.vercel.app`
+ 
+- **Repository:** `https://github.com/Janaderouck/studiehub-team28`
+GitHub - Janaderouck/studiehub-team28
+Contribute to Janaderouck/studiehub-team28 development by creating an account on GitHub.
+ 
+- **Admin screen:** `https://studiehub-groupproject.vercel.app/admin`
+Dashboard
+Payload is a headless CMS and application framework built with TypeScript, Node.js, and React.
+ 
 
 | Service | What it holds | Owner (account name, not the password) |
 | --- | --- | --- |
-| GitHub | the code | TODO: |
-| Vercel | the live site and its settings | TODO: |
-| Neon | the database (connected through Vercel) | TODO: |
-| Vercel Blob | the images | TODO: |
+| GitHub | the code | `Janaderouck` (team member account; Jana, Senne and Keanu collaborate as Team 28) | 
+| Vercel | the live site and its settings | Team member Vercel account linked to `Janaderouck/studiehub-team28` *(replace with exact account name if different)* | 
+| Neon | the database (connected through Vercel) | Connected via the team's Vercel project (no credentials stored here) | 
+| Vercel Blob | the images | Connected via the team's Vercel project (no credentials stored here) |
+ 
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -63,12 +72,12 @@ without help.
 
 | Responsibility | Owner (a role) | Who can log in | Last tested |
 | --- | --- | --- | --- |
-| Content | TODO: | TODO: | TODO: |
-| Access | TODO: | TODO: | TODO: |
-| Updates | TODO: | TODO: | TODO: |
-| Monitoring | TODO: | TODO: | TODO: |
-| Backup and restore | TODO: | TODO: | TODO: |
-| Ownership | TODO: | TODO: | TODO: |
+| Content | Content model and data lead (Jana) | Editors in `/admin` (Team 28) | *(Fill in date of last `/admin` content edit, or "never")* | 
+| Access | Releases and repository lead (Senne) | `Janaderouck` (GitHub) and Vercel project owner; editors in `/admin` | never | 
+| Updates | Releases and repository lead (Senne) | `Janaderouck` (GitHub) and Vercel project owner | never | | Monitoring | Research and testing lead (Senne) | Team 28 members in Vercel Analytics and `/admin` | never | 
+| Backup and restore | (Keanu) | Neon / Vercel project owner only | never | 
+| Ownership | (Keanu) | `Janaderouck` (GitHub) and Vercel project owner | never |
+ 
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -80,9 +89,10 @@ developer.
 
 </td></tr></table>
 
-- **Who edits which content in `/admin`:** TODO:
-- **How a new editor gets an account:** TODO:
-- **What needs a developer:** TODO:
+- **Who edits which content in `/admin`:** Jana (content model and data) and Keanu (informational and transactional tasks) manage study rooms, facilities, time slots, bookings and page texts (`Home`, `About`, `Contact`, `Privacy`) in `/admin`.
+- **How a new editor gets an account:** An existing administrator in `/admin` creates a new editor account inside Payload Admin → **Users**.
+- **What needs a developer:** Adding or changing collections, fields, database migrations, the layout, the OpenStreetMap embed coordinates (`src/app/(site)/contact/page.tsx`) or environment variables (`NEXT_PUBLIC_ANALYTICS`).
+ 
 
 ## Left out, and in which order
 
@@ -99,12 +109,16 @@ a seat came free. Not tested: nobody has tried the reservation form with a scree
 Test it before the library announces the site.
 
 </td></tr></table>
+1. **Transfer accounts to a permanent organisation owner (Ownership):** Right now GitHub, Vercel, Neon and Vercel Blob sit under a student team member's account. If that member leaves, nobody else can update the site or manage secrets.
+2. **Practice a database backup and restore:** A database exists on Neon, but nobody has ever restored a copy on test data. Without testing a restore, accidental data loss cannot be recovered reliably. 
+3. **Complete OpenStreetMap (R11) and Vercel Web Analytics setup + verify live:** Ensure `NEXT_PUBLIC_ANALYTICS=vercel` is enabled in Vercel, the OpenStreetMap iframe is live on `/contact`, and `/privacy` documents both services clearly. 
+4. **Screen reader test on a phone (open item from `docs/test-report.md`):** Nobody has tested the booking form with VoiceOver or TalkBack on a phone. A user who relies on a screen reader may miss whether a time slot is full or how many seats remain. 
+5. **Slow mobile network testing (open item from `docs/test-report.md`):** Testing on a weak mobile connection has not been done yet, so slow form submissions could confuse users or cause accidental retries. 
+6. **Any remaining `not yet` requirements from `docs/requirements.md`:**
 
-1. TODO: the first thing to build next, and what users lose without it
-2. TODO: the next one, and what users lose without it
-
-- **What does not work yet, or could break:** TODO:
-- **What to do about it:** TODO:
+- **What does not work yet, or could break:** Bookings use test data only; no real e-mails are sent. OpenStreetMap's embedded map depends on volunteer-run servers with no SLA. Vercel Hobby Analytics keeps only 1 month of aggregated data and pauses collection after a 3-day grace period if the 50,000 events/month limit is reached. 
+- **What to do about it:** Keep the plain-text address and fallback link on `/contact` so visitors can still find the location if the map is down. Do a monthly manual test booking on the live site to confirm the form still works, and schedule a screen-reader check before any real student launch.
+ 
 
 ## How you will know it works
 
@@ -118,8 +132,10 @@ before an event, do the reservation task yourself on the live site.
 
 </td></tr></table>
 
-- TODO: what is counted, where it is read, and the number that makes the owner act
-- TODO: a second measure, in the same way
+- **Bookings saved per week**, read in `/admin` → **Bookings** every week. With **0** bookings for **2**consecutive weeks during the academic term, complete the booking task yourself on the live site to make sure the form is not broken.
+- **Visits to `/study-rooms` and `/study-rooms/<slug>`**, read in Vercel's **Analytics** tab every month. If visits drop by **50%** or more from one month to the next, check that the home page and navigation bar links still work and that the site is live.
+- **Broken or outdated room/facility pages**, checked by opening `/study-rooms`, `/facilities`and `/contact` once a month on a phone. If **1** or more links return a 404 or missing map, open a fix pull request immediately.
+ 
 
 How to run, change and deploy the site safely:
 
@@ -136,7 +152,8 @@ member has tried it on the preview.
 </td></tr></table>
 
 - On your own computer: `docs/guides/local-setup.md`.
-- TODO: anything your project does differently, or write "Nothing different".
+- **How a change goes live:** A change to the code goes live through a branch and a pull request with its preview and its AI note. Its author waits for the starter's checks, reads what they say, and merges it into `main`.
+ 
 - A change reaches the live site through `main`. Never use Vercel's "Promote to Production": use
   Redeploy, and check that the build log shows `MIGRATIONS: verified committed migrations`.
 - **How a change goes live:** A change to the code goes live through a branch and a pull request
@@ -145,4 +162,5 @@ member has tried it on the preview.
 - **How we go back:** To go back to the version before, use **Revert** on the merged pull request on
   GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its
   build runs. A revert leaves the database as it is: a migration that has already run stays.
-- TODO: keep the steps "How a change goes live" and "How we go back" or change them, then delete this line.
+- **How we go back:** To go back to the version before, use **Revert** on the merged pull request on GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its build runs. Never use Vercel's **Instant Rollback** for this: it runs no build. A revert leaves the database as it is: a migration that has already run stays.
+ 
