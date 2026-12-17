@@ -20,6 +20,7 @@ const LINKS = [
   { href: '/clinics', label: 'Repair clinic' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
+  { href: '/opening-hours', label: 'Opening hours' },
 ]
 
 const ACCOUNT_LINK = { href: '/account', label: 'My bookings' }
@@ -34,7 +35,13 @@ function currentFor(href: string, pathname: string): 'page' | 'true' | undefined
   return undefined
 }
 
-export function MainNav({ account = false, loggedIn = false }: { account?: boolean; loggedIn?: boolean }) {
+export function MainNav({
+  account = false,
+  loggedIn = false,
+}: {
+  account?: boolean
+  loggedIn?: boolean
+}) {
   const pathname = usePathname() ?? ''
   const links = account ? [...LINKS, loggedIn ? ACCOUNT_LINK : LOGIN_LINK] : LINKS
   return (
