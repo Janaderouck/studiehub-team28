@@ -29,7 +29,13 @@ type Props = { params: Promise<{ slug: string }> }
 // cache(): the page and its browser-tab title ask for the same record once per visit.
 const findClinic = cache(async (slug: string) => {
   const payload = await getPayload({ config })
-  const found = await payload.find({ collection: 'clinics', where: { slug: { equals: slug } }, depth: 0, limit: 1, joins: false })
+  const found = await payload.find({
+    collection: 'clinics',
+    where: { slug: { equals: slug } },
+    depth: 0,
+    limit: 1,
+    joins: false,
+  })
   return found.docs[0]
 })
 
@@ -58,14 +64,17 @@ export default async function ClinicPage({ params }: Props) {
   // The bookings of those slots, in one question to the database. Bookings are private, so this
   // server code reads them with overrideAccess: true, and `select` fetches only which slot each one is
   // for: never a name or an e-mail address. (No slots: nothing to ask.)
-  const booked = upcoming.docs.length === 0 ? { docs: [] } : await payload.find({
-    collection: 'bookings',
-    where: { timeSlot: { in: upcoming.docs.map((slot) => slot.id) } },
-    select: { timeSlot: true },
-    depth: 0,
-    pagination: false,
-    overrideAccess: true,
-  })
+  const booked =
+    upcoming.docs.length === 0
+      ? { docs: [] }
+      : await payload.find({
+          collection: 'bookings',
+          where: { timeSlot: { in: upcoming.docs.map((slot) => slot.id) } },
+          select: { timeSlot: true },
+          depth: 0,
+          pagination: false,
+          overrideAccess: true,
+        })
   // How many bookings each slot has: slot id -> number of bookings.
   const taken = new Map<number, number>()
   for (const booking of booked.docs) {
@@ -80,7 +89,13 @@ export default async function ClinicPage({ params }: Props) {
   }))
   const allFull = slots.length > 0 && slots.every((slot) => slot.placesLeft === 0)
 
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
+  const picture = (
+    await payload.find({
+      collection: 'media',
+      where: { filename: { contains: CLINIC_IMAGE } },
+      limit: 1,
+    })
+  ).docs[0]
   // The place, from the Site facts global (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
@@ -102,11 +117,22 @@ export default async function ClinicPage({ params }: Props) {
 
       <div className="grid gap-block lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         {/* First in the page (a phone shows it first), on the right on wide screens. */}
-        <section aria-labelledby="facts" className="framed grid gap-4 p-6 offset-coral lg:col-start-2 lg:row-start-1">
-          <h2 id="facts" className="text-xl">At a glance</h2>
+        <section
+          aria-labelledby="facts"
+          className="framed grid gap-4 p-6 offset-coral lg:col-start-2 lg:row-start-1"
+        >
+          <h2 id="facts" className="text-xl">
+            At a glance
+          </h2>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
             <dt className="text-ink-soft">When</dt>
             <dd className="font-semibold">{formatWhen(clinic)}</dd>
+            {clinic.capacity && (
+              <>
+                <dt className="text-ink-soft">Fits</dt>
+                <dd className="font-semibold">{clinic.capacity} people</dd>
+              </>
+            )}
             {facts.place && (
               <>
                 <dt className="text-ink-soft">Place</dt>
@@ -118,12 +144,16 @@ export default async function ClinicPage({ params }: Props) {
 
         <div className="grid content-start gap-block lg:col-start-1 lg:row-start-1">
           <section aria-labelledby="about" className="grid gap-3">
-            <h2 id="about" className="text-2xl">About the clinic</h2>
+            <h2 id="about" className="text-2xl">
+              About the clinic
+            </h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
           </section>
 
           <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
-            <h2 id="book" className="text-2xl">Book a time slot</h2>
+            <h2 id="book" className="text-2xl">
+              Book a time slot
+            </h2>
             {slots.length === 0 ? (
               <Notice tone="warning" label="No times yet">
                 <p>There are no upcoming time slots yet. Check back soon.</p>
