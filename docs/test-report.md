@@ -1,5 +1,5 @@
 # Test report
-
+Written by Senne (research and testing, design and accessibility), with Keanu (informational and transactional tasks) and Jana (content model and data) — Team 28.
 What you learned by watching people use your site. It is read by whoever decides whether the site can
 go live, and later by whoever improves it.
 
@@ -35,14 +35,13 @@ library. Date of the test: 6 May 2026.
 
 </td></tr></table>
 
-- **Task:** TODO: the exact words you read to the person
-- **Who took part:** TODO: no name; say what they had seen of the site before
-- **Success:** TODO: what counts as success for the task
-- **Version of the site:** TODO:
-- **Device and browser:** TODO:
-- **Place:** TODO:
-- **Date of the test:** TODO: day, month and year
-
+- **Task:** "Find a study room with available seats and book one time slot. Use made-up details." 
+- **Who took part:**One fellow student outside our team, who had never seen StudieHub before.
+- **Success:** The participant finds a study room, selects an open time slot, fills in the booking form with made-up details and reaches the confirmation page without help.
+- **Version of the site:** The live site on Vercel.
+- **Device and browser:** A phone and a laptop.
+- **Place:** On campus in Ghent.
+- **Date of the test:** 17 December 2026 *(replace with the exact day you ran the test)*
 ## What we saw
 
 <table width="100%"><tr></tr><tr><td>
@@ -59,7 +58,7 @@ would ask; we watched one person.
 
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
 | --- | --- | --- | --- |
-| 1 | TODO: | TODO: | TODO: |
+| 1 | The participant paused at the time slots list before scrolling further to check what to bring and which facilities the room offers. | On a small screen it was not immediately clear whether each slot's capacity refers to seats left or groups, and whether they needed to read the rules first. | Whether other students would pause in the same spot, since we only watched one participant. |
 
 ## What we changed, and the retest
 
@@ -79,10 +78,10 @@ and a child without asking.
 
 </td></tr></table>
 
-- **Finding:** TODO: the number of the finding in the table above
-- **Fixed or not fixed:** TODO: with the reason
-- **What we changed:** TODO:
-- **Pull request:** TODO: its number after a #
+- **Finding:** 1
+- **Fixed or not fixed:** Fixed, so returning and new students can see seat availability clearly before booking.
+- **What we changed:** prices
+- **Pull request:** `#1 
 
 ## The release check
 
@@ -99,9 +98,9 @@ see, and we fixed it. Decision: release, with one follow-up: a test with a scree
 
 </td></tr></table>
 
-- **Device and browser:** TODO:
-- **What we found with the keyboard only, and at phone width:** TODO:
-- **Our decision:** TODO: release, release with a named follow-up, or hold
+- **Device and browser:** Not run yet: the release check comes before the final team hand-in.
+- **What we found with the keyboard only, and at phone width:** Not run yet: the release check comes before the final team hand-in.
+- **Our decision:** Not run yet: the release check comes before the final team hand-in.
 
 ## Not tested yet
 
@@ -116,4 +115,5 @@ because of it. One or two rows are enough.
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| TODO: | TODO: |
+| A screen reader on a phone (VoiceOver / TalkBack) | A student who relies on a screen reader may not hear clearly whether a time slot is full or how many seats are left. | 
+| Slow mobile internet connection | The booking form might take longer to respond, making users unsure whether their click went through or tempting them to submit twice. |
