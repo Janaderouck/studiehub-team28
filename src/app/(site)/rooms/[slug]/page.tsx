@@ -1,4 +1,4 @@
-// One clinic's page, /rooms/<slug>: example task 2, "book a clinic slot". It shows the clinic and
+// One room's page, /rooms/<slug>: example task 2, "book a slot". It shows the room and
 // the booking form with the time slots that have not started yet and their places left.
 // The checks and the save are in src/tasks/book-slot/ (see its README.md).
 //
@@ -20,7 +20,7 @@ import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
 
-// The clinic's picture, from the media library (the seed uploads it). To use another one, upload it
+// The picture from the media library (the seed uploads it). To use another one, upload it
 // in /admin and put its file name here.
 const CLINIC_IMAGE = 'clinic-tools'
 
@@ -32,7 +32,7 @@ const findClinic = cache(async (slug: string) => {
   const found = await payload.find({
     collection: 'clinics',
     where: { slug: { equals: slug } },
-    depth: 0,
+    depth: 1,
     limit: 1,
     joins: false,
   })
@@ -47,11 +47,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ClinicPage({ params }: Props) {
   const clinic = await findClinic((await params).slug)
-  // No clinic with this slug: the "not found" page, which explains and offers a way on.
+  // No room with this slug: the "not found" page, which explains and offers a way on.
   if (!clinic) notFound()
   const payload = await getPayload({ config })
 
-  // The clinic's time slots that have not started yet, earliest first. At most the next 100: the
+  const location = typeof clinic.location === 'object' && clinic.location ? clinic.location : null
+  const roomType = typeof clinic.roomType === 'object' && clinic.roomType ? clinic.roomType : null
+  const facilities = Array.isArray(clinic.facilities)
+    ? clinic.facilities.filter((facility) => typeof facility === 'object' && facility !== null)
+    : []
+
+  // The room's time slots that have not started yet, earliest first. At most the next 100: the
   // later ones appear here as the earlier ones pass.
   const upcoming = await payload.find({
     collection: 'timeSlots',
@@ -110,7 +116,7 @@ export default async function ClinicPage({ params }: Props) {
       <ParentLink href="/rooms" label="Study rooms" current={clinic.name} />
       <PageTitle
         title={clinic.name}
-        intro="Choose a time, book it here, and bring your bicycle for a check or a repair."
+        intro="Choose a time slot below to book this study room."
         image={imageFrom(picture)}
         className="mt-3 sm:mt-4"
       />
@@ -133,6 +139,26 @@ export default async function ClinicPage({ params }: Props) {
                 <dd className="font-semibold">{clinic.capacity} people</dd>
               </>
             )}
+            {location && (
+              <>
+                <dt className="text-ink-soft">Location</dt>
+                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{location.name}</dd>
+              </>
+            )}
+            {roomType && (
+              <>
+                <dt className="text-ink-soft">Room type</dt>
+                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{roomType.name}</dd>
+              </>
+            )}
+            {facilities.length > 0 && (
+              <>
+                <dt className="text-ink-soft">Facilities</dt>
+                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">
+                  {facilities.map((facility) => facility.name).join(', ')}
+                </dd>
+              </>
+            )}
             {facts.place && (
               <>
                 <dt className="text-ink-soft">Place</dt>
@@ -145,7 +171,7 @@ export default async function ClinicPage({ params }: Props) {
         <div className="grid content-start gap-block lg:col-start-1 lg:row-start-1">
           <section aria-labelledby="about" className="grid gap-3">
             <h2 id="about" className="text-2xl">
-              About the clinic
+              About this room
             </h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
           </section>

@@ -95,6 +95,12 @@ export interface Config {
     facilities: {
       rooms: 'clinics';
     };
+    locations: {
+      rooms: 'clinics';
+    };
+    'room-types': {
+      rooms: 'clinics';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -285,6 +291,8 @@ export interface Clinic {
     totalDocs?: number;
   };
   facilities?: (number | Facility)[] | null;
+  location?: (number | null) | Location;
+  roomType?: (number | null) | RoomType;
   updatedAt: string;
   createdAt: string;
 }
@@ -396,6 +404,11 @@ export interface Location {
   address: string;
   openingHours?: string | null;
   description?: string | null;
+  rooms?: {
+    docs?: (number | Clinic)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -412,6 +425,11 @@ export interface RoomType {
   slug: string;
   description?: string | null;
   noiseLevel?: ('silent' | 'quiet' | 'group') | null;
+  rooms?: {
+    docs?: (number | Clinic)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -635,6 +653,8 @@ export interface ClinicsSelect<T extends boolean = true> {
   capacity?: T;
   timeSlots?: T;
   facilities?: T;
+  location?: T;
+  roomType?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -687,6 +707,7 @@ export interface LocationsSelect<T extends boolean = true> {
   address?: T;
   openingHours?: T;
   description?: T;
+  rooms?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -699,6 +720,7 @@ export interface RoomTypesSelect<T extends boolean = true> {
   slug?: T;
   description?: T;
   noiseLevel?: T;
+  rooms?: T;
   updatedAt?: T;
   createdAt?: T;
 }

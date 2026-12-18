@@ -24,5 +24,11 @@ export const RoomTypes: CollectionConfig = {
         { label: 'Group work', value: 'group' },
       ],
     },
+    {
+      name: 'rooms',
+      type: 'join',
+      collection: 'clinics',
+      on: 'roomType',
+    },
   ],
 }
