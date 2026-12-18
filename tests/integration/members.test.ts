@@ -18,12 +18,13 @@ import { refuseUnlessThrowAwayTestDatabase } from '../setup/safety'
 // vi.fn(), so a test can check that a page did not ask for the request at all.
 const jar = vi.hoisted(() => new Map<string, string>())
 const request = vi.hoisted(() => ({
-  headers: vi.fn(async () =>
-    new Headers({
-      cookie: [...jar].map(([name, value]) => `${name}=${value}`).join('; '),
-      // A different made-up device address for each request, so the booking rate limit never counts.
-      'x-forwarded-for': `198.51.100.${Math.floor(Math.random() * 200) + 1}`,
-    }),
+  headers: vi.fn(
+    async () =>
+      new Headers({
+        cookie: [...jar].map(([name, value]) => `${name}=${value}`).join('; '),
+        // A different made-up device address for each request, so the booking rate limit never counts.
+        'x-forwarded-for': `198.51.100.${Math.floor(Math.random() * 200) + 1}`,
+      }),
   ),
   cookies: vi.fn(async () => ({
     get: (name: string) => (jar.has(name) ? { name, value: jar.get(name) } : undefined),
@@ -40,8 +41,8 @@ vi.mock('next/navigation', async (importOriginal) => ({
   usePathname: () => '/',
 }))
 
-import ClinicPage from '../../src/app/(site)/clinics/[slug]/page'
-import BookedPage from '../../src/app/(site)/clinics/[slug]/booked/page'
+import ClinicPage from '../../src/app/(site)/rooms/[slug]/page'
+import BookedPage from '../../src/app/(site)/rooms/[slug]/booked/page'
 import AccountPage from '../../src/app/(site)/account/page'
 import LoginPage from '../../src/app/(site)/account/login/page'
 import { signIn, signOut } from '../../src/app/(site)/account/actions'
@@ -55,7 +56,11 @@ import { saveBooking } from '../../src/tasks/book-slot/saveBooking'
 
 // The menu's own links, counted in MainNav.tsx's LINKS list: five in the starter, one fewer without
 // the workshops (npm run remove-example), one more for each page a team adds to the menu.
-const MENU_LINKS = (/const LINKS = \[([\s\S]*?)\n\]/.exec(readFileSync('src/components/site/MainNav.tsx', 'utf8'))?.[1].match(/\{\s*href:/g) ?? []).length
+const MENU_LINKS = (
+  /const LINKS = \[([\s\S]*?)\n\]/
+    .exec(readFileSync('src/components/site/MainNav.tsx', 'utf8'))?.[1]
+    .match(/\{\s*href:/g) ?? []
+).length
 
 // These tests delete every member, booking, slot and clinic: never on a real database.
 refuseUnlessThrowAwayTestDatabase()
@@ -67,7 +72,11 @@ const DAY = 24 * 60 * 60 * 1000
 const COOKIE = 'payload-token'
 
 // React writes ' as &#x27; in HTML; turn it back, so the tests compare plain text.
-const text = (html: string) => html.replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/<!-- -->/g, '')
+const text = (html: string) =>
+  html
+    .replace(/&#x27;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/<!-- -->/g, '')
 
 // What Next.js's notFound() and redirect() throw: an error whose "digest" says what to do.
 async function digestOf(promise: Promise<unknown>): Promise<string> {
@@ -83,34 +92,61 @@ async function digestOf(promise: Promise<unknown>): Promise<string> {
 // bookings list's Columns and Filters lists.
 type FieldAdmin = { hidden?: boolean; disableListColumn?: boolean; disableListFilter?: boolean }
 function memberFieldAdmin(p: Payload): FieldAdmin {
-  const field = p.collections.bookings.config.fields.find((one) => 'name' in one && one.name === 'member')
+  const field = p.collections.bookings.config.fields.find(
+    (one) => 'name' in one && one.name === 'member',
+  )
   const admin = field?.admin as FieldAdmin | undefined
-  return { hidden: admin?.hidden, disableListColumn: admin?.disableListColumn, disableListFilter: admin?.disableListFilter }
+  return {
+    hidden: admin?.hidden,
+    disableListColumn: admin?.disableListColumn,
+    disableListFilter: admin?.disableListFilter,
+  }
 }
 
 // The clinic page and one booking's confirmation page, as HTML, the way the server renders them.
-const clinicPage = async () => text(renderToString(await ClinicPage({ params: Promise.resolve({ slug: 'test-clinic' }) })))
+const clinicPage = async () =>
+  text(renderToString(await ClinicPage({ params: Promise.resolve({ slug: 'test-clinic' }) })))
 const bookedPage = async (bookingId: number) =>
-  text(renderToString(await BookedPage({ params: Promise.resolve({ slug: 'test-clinic' }), searchParams: Promise.resolve({ ref: bookingRef(bookingId) }) })))
+  text(
+    renderToString(
+      await BookedPage({
+        params: Promise.resolve({ slug: 'test-clinic' }),
+        searchParams: Promise.resolve({ ref: bookingRef(bookingId) }),
+      }),
+    ),
+  )
 
 /** One field of a rendered form, by its id, so a test can read what it was filled in with. */
 function field(html: string, id: string): string {
-  return [...html.matchAll(/<input[^>]*>/g)].map(([tag]) => tag).find((tag) => tag.includes(`id="${id}"`)) ?? ''
+  return (
+    [...html.matchAll(/<input[^>]*>/g)]
+      .map(([tag]) => tag)
+      .find((tag) => tag.includes(`id="${id}"`)) ?? ''
+  )
 }
 
 // Every rendered form carries a fresh random code (requestId), so two renders of the same page always
 // differ in that one place. This blanks it, so the rest can be compared word for word.
-const sameEachTime = (html: string) => html.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, 'the-form-code')
+const sameEachTime = (html: string) =>
+  html.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, 'the-form-code')
 
 // A request to Payload's REST API, the way /api/... answers it on the running site.
-function api(method: string, path: string, { body, token }: { body?: unknown; token?: string } = {}) {
+function api(
+  method: string,
+  path: string,
+  { body, token }: { body?: unknown; token?: string } = {},
+) {
   const headers = new Headers({ 'Content-Type': 'application/json' })
   if (token) headers.set('Authorization', `JWT ${token}`)
   return handleEndpoints({
     config,
     // Payload matches the route on the path alone; the query (?depth=...) travels in the request's address.
     path: path.split('?')[0],
-    request: new Request(`http://localhost${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) }),
+    request: new Request(`http://localhost${path}`, {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    }),
   })
 }
 
@@ -145,18 +181,54 @@ describe("the members' area", () => {
   async function twoMembers() {
     switchOn()
     const options = { overrideAccess: false, user: editor }
-    const a = await p.create({ collection: 'members', data: { email: 'a@campuscycle.example', password: PASSWORD, name: 'Member A' }, ...options })
-    const b = await p.create({ collection: 'members', data: { email: 'b@campuscycle.example', password: PASSWORD, name: 'Member B' }, ...options })
+    const a = await p.create({
+      collection: 'members',
+      data: { email: 'a@campuscycle.example', password: PASSWORD, name: 'Member A' },
+      ...options,
+    })
+    const b = await p.create({
+      collection: 'members',
+      data: { email: 'b@campuscycle.example', password: PASSWORD, name: 'Member B' },
+      ...options,
+    })
     return { a, b }
   }
 
   // A clinic with two slots; A booked the first, B the second, and someone without an account the first.
   async function bookings(a: number, b: number) {
-    const clinic = await p.create({ collection: 'clinics', data: { name: 'Test clinic', slug: 'test-clinic', day: 'Saturday', startTime: '15:00', endTime: '17:00', summary: 'Test instance.' } })
-    const first = await p.create({ collection: 'timeSlots', data: { clinic: clinic.id, startsAt: new Date(Date.now() + 5 * DAY).toISOString(), places: 5 } })
-    const second = await p.create({ collection: 'timeSlots', data: { clinic: clinic.id, startsAt: new Date(Date.now() + 9 * DAY).toISOString(), places: 5 } })
+    const clinic = await p.create({
+      collection: 'clinics',
+      data: {
+        name: 'Test clinic',
+        slug: 'test-clinic',
+        day: 'Saturday',
+        startTime: '15:00',
+        endTime: '17:00',
+        summary: 'Test instance.',
+      },
+    })
+    const first = await p.create({
+      collection: 'timeSlots',
+      data: {
+        clinic: clinic.id,
+        startsAt: new Date(Date.now() + 5 * DAY).toISOString(),
+        places: 5,
+      },
+    })
+    const second = await p.create({
+      collection: 'timeSlots',
+      data: {
+        clinic: clinic.id,
+        startsAt: new Date(Date.now() + 9 * DAY).toISOString(),
+        places: 5,
+      },
+    })
     const booking = (timeSlot: number, member: number | undefined, name: string) =>
-      p.create({ collection: 'bookings', data: { timeSlot, member, name, email: 'test@campuscycle.example' }, overrideAccess: true })
+      p.create({
+        collection: 'bookings',
+        data: { timeSlot, member, name, email: 'test@campuscycle.example' },
+        overrideAccess: true,
+      })
     return {
       clinic,
       first,
@@ -179,9 +251,24 @@ describe("the members' area", () => {
     })
 
     it('refuses to create a member, even for code that skips the access rules', async () => {
-      await expect(p.create({ collection: 'members', data: { email: 'a@campuscycle.example', password: PASSWORD }, overrideAccess: true })).rejects.toThrow(/not allowed/)
-      await expect(p.create({ collection: 'members', data: { email: 'a@campuscycle.example', password: PASSWORD }, overrideAccess: false, user: editor })).rejects.toThrow(/not allowed/)
-      await expect(p.find({ collection: 'members', overrideAccess: true })).rejects.toThrow(/not allowed/)
+      await expect(
+        p.create({
+          collection: 'members',
+          data: { email: 'a@campuscycle.example', password: PASSWORD },
+          overrideAccess: true,
+        }),
+      ).rejects.toThrow(/not allowed/)
+      await expect(
+        p.create({
+          collection: 'members',
+          data: { email: 'a@campuscycle.example', password: PASSWORD },
+          overrideAccess: false,
+          user: editor,
+        }),
+      ).rejects.toThrow(/not allowed/)
+      await expect(p.find({ collection: 'members', overrideAccess: true })).rejects.toThrow(
+        /not allowed/,
+      )
       await expect(p.count({ collection: 'members' })).rejects.toThrow(/not allowed/)
       expect(await memberCount()).toBe(0)
     })
@@ -212,26 +299,47 @@ describe("the members' area", () => {
 
     it('refuses a member who logged in before the area was switched off, everywhere', async () => {
       const { a } = await twoMembers()
-      const { token } = await p.login({ collection: 'members', data: { email: a.email, password: PASSWORD } })
+      const { token } = await p.login({
+        collection: 'members',
+        data: { email: a.email, password: PASSWORD },
+      })
       const { ofA } = await bookings(a.id, a.id)
       switchOff()
-      for (const [method, path] of [['GET', '/api/members/me'], ['POST', '/api/members/refresh-token'], ['GET', `/api/members/${a.id}`], ['GET', '/api/bookings'], ['GET', `/api/bookings/${ofA.id}`]]) {
+      for (const [method, path] of [
+        ['GET', '/api/members/me'],
+        ['POST', '/api/members/refresh-token'],
+        ['GET', `/api/members/${a.id}`],
+        ['GET', '/api/bookings'],
+        ['GET', `/api/bookings/${ofA.id}`],
+      ]) {
         expect((await api(method, path, { token })).status, `${method} ${path}`).toBe(403)
       }
       // The log-in cookie is not a log-in any more: the account pages and the booking form ignore it.
       jar.set(COOKIE, token!)
       expect(await signedInMember(p, new Headers({ cookie: `${COOKIE}=${token}` }))).toBeNull()
-      expect((await p.auth({ headers: new Headers({ Authorization: `JWT ${token}` }) })).user).toBeNull()
+      expect(
+        (await p.auth({ headers: new Headers({ Authorization: `JWT ${token}` }) })).user,
+      ).toBeNull()
       // An editor still reads that booking: it holds the member's id, and reading it never asks the
       // members collection.
-      const read = await p.findByID({ collection: 'bookings', id: ofA.id, depth: 2, overrideAccess: false, user: editor })
+      const read = await p.findByID({
+        collection: 'bookings',
+        id: ofA.id,
+        depth: 2,
+        overrideAccess: false,
+        user: editor,
+      })
       expect(read.member).toBe(a.id)
     })
 
     it('has no pages and no menu link, and is hidden in /admin', async () => {
       expect(await digestOf(AccountPage())).toBe('NEXT_HTTP_ERROR_FALLBACK;404')
-      expect(await digestOf(LoginPage({ searchParams: Promise.resolve({}) }))).toBe('NEXT_HTTP_ERROR_FALLBACK;404')
-      expect(await digestOf(signIn(null, loginForm('a@campuscycle.example', PASSWORD)))).toBe('NEXT_HTTP_ERROR_FALLBACK;404')
+      expect(await digestOf(LoginPage({ searchParams: Promise.resolve({}) }))).toBe(
+        'NEXT_HTTP_ERROR_FALLBACK;404',
+      )
+      expect(await digestOf(signIn(null, loginForm('a@campuscycle.example', PASSWORD)))).toBe(
+        'NEXT_HTTP_ERROR_FALLBACK;404',
+      )
       expect(await digestOf(signOut())).toBe('NEXT_HTTP_ERROR_FALLBACK;404')
 
       // The menu is exactly the links it always had.
@@ -244,19 +352,40 @@ describe("the members' area", () => {
       const hidden = members.admin.hidden as (args: { user: unknown }) => boolean
       expect(hidden({ user: editor })).toBe(true)
       // Not on the record, and not offered as a column or a filter in the bookings list.
-      expect(memberFieldAdmin(p)).toEqual({ hidden: true, disableListColumn: true, disableListFilter: true })
+      expect(memberFieldAdmin(p)).toEqual({
+        hidden: true,
+        disableListColumn: true,
+        disableListFilter: true,
+      })
     })
 
     it('the booking form saves no member, whatever the form or an old cookie says', async () => {
       const { a, b } = await twoMembers()
-      const { token } = await p.login({ collection: 'members', data: { email: a.email, password: PASSWORD } })
+      const { token } = await p.login({
+        collection: 'members',
+        data: { email: a.email, password: PASSWORD },
+      })
       const { first } = await bookings(a.id, b.id)
       switchOff()
       jar.set(COOKIE, token!)
       const data = new FormData()
-      for (const [name, value] of Object.entries({ clinic: 'test-clinic', requestId: randomUUID(), name: 'Test Person', email: 'test@campuscycle.example', timeSlot: String(first.id), member: String(b.id) })) data.append(name, value)
+      for (const [name, value] of Object.entries({
+        clinic: 'test-clinic',
+        requestId: randomUUID(),
+        name: 'Test Person',
+        email: 'test@campuscycle.example',
+        timeSlot: String(first.id),
+        member: String(b.id),
+      }))
+        data.append(name, value)
       expect(await digestOf(saveBooking(null, data))).toMatch(/^NEXT_REDIRECT;/)
-      const saved = (await p.find({ collection: 'bookings', where: { name: { equals: 'Test Person' } }, depth: 0 })).docs
+      const saved = (
+        await p.find({
+          collection: 'bookings',
+          where: { name: { equals: 'Test Person' } },
+          depth: 0,
+        })
+      ).docs
       expect(saved).toHaveLength(1)
       expect(saved[0].member ?? null).toBeNull()
     })
@@ -264,13 +393,22 @@ describe("the members' area", () => {
     it('leaves the clinic page and the confirmation exactly as they are, even with an old member cookie', async () => {
       const { a, b } = await twoMembers()
       const { ofA } = await bookings(a.id, b.id)
-      const { token } = await p.login({ collection: 'members', data: { email: a.email, password: PASSWORD } })
+      const { token } = await p.login({
+        collection: 'members',
+        data: { email: a.email, password: PASSWORD },
+      })
       switchOff()
 
       // The same two pages, once with the member's cookie and once without: word for word the same.
-      const withCookie = { clinic: sameEachTime(await clinicPage()), booked: sameEachTime(await bookedPage(ofA.id)) }
+      const withCookie = {
+        clinic: sameEachTime(await clinicPage()),
+        booked: sameEachTime(await bookedPage(ofA.id)),
+      }
       jar.set(COOKIE, token!)
-      const afterLogIn = { clinic: sameEachTime(await clinicPage()), booked: sameEachTime(await bookedPage(ofA.id)) }
+      const afterLogIn = {
+        clinic: sameEachTime(await clinicPage()),
+        booked: sameEachTime(await bookedPage(ofA.id)),
+      }
       expect(afterLogIn).toEqual(withCookie)
 
       // And neither page says anything about an account.
@@ -288,7 +426,10 @@ describe("the members' area", () => {
     it('reads nothing of the request on the header, the clinic page and /booked, with or without an old cookie', async () => {
       const { a, b } = await twoMembers()
       const { ofA } = await bookings(a.id, b.id)
-      const { token } = await p.login({ collection: 'members', data: { email: a.email, password: PASSWORD } })
+      const { token } = await p.login({
+        collection: 'members',
+        data: { email: a.email, password: PASSWORD },
+      })
       switchOff()
       for (const cookie of [undefined, token!]) {
         jar.clear()
@@ -310,10 +451,26 @@ describe("the members' area", () => {
       const { first } = await bookings(a.id, b.id)
       switchOff()
       const data = new FormData()
-      for (const [name, value] of Object.entries({ clinic: 'test-clinic', requestId: randomUUID(), name: 'Test Person', email: 'test@campuscycle.example', timeSlot: String(first.id) })) data.append(name, value)
-      const result = await createBooking(data, { payload: p, ip: '198.51.100.250', now: new Date(), member: a.id })
+      for (const [name, value] of Object.entries({
+        clinic: 'test-clinic',
+        requestId: randomUUID(),
+        name: 'Test Person',
+        email: 'test@campuscycle.example',
+        timeSlot: String(first.id),
+      }))
+        data.append(name, value)
+      const result = await createBooking(data, {
+        payload: p,
+        ip: '198.51.100.250',
+        now: new Date(),
+        member: a.id,
+      })
       expect(result.ok).toBe(true)
-      const saved = await p.findByID({ collection: 'bookings', id: (result as { bookingId: number }).bookingId, depth: 0 })
+      const saved = await p.findByID({
+        collection: 'bookings',
+        id: (result as { bookingId: number }).bookingId,
+        depth: 0,
+      })
       expect(saved.member ?? null).toBeNull()
     })
   })
@@ -325,10 +482,19 @@ describe("the members' area", () => {
       expect((await api('POST', '/api/members', { body: newcomer })).status).toBe(403)
       // Payload's "first account" address would let anyone make an account: it stays closed.
       await resetCollections(['members'])
-      expect((await api('POST', '/api/members/first-register', { body: newcomer })).status).toBe(403)
+      expect((await api('POST', '/api/members/first-register', { body: newcomer })).status).toBe(
+        403,
+      )
       expect(await memberCount()).toBe(0)
       const again = await twoMembers()
-      await expect(p.create({ collection: 'members', data: newcomer, overrideAccess: false, user: { ...again.a, collection: 'members' } })).rejects.toThrow(/not allowed/)
+      await expect(
+        p.create({
+          collection: 'members',
+          data: newcomer,
+          overrideAccess: false,
+          user: { ...again.a, collection: 'members' },
+        }),
+      ).rejects.toThrow(/not allowed/)
       expect(await memberCount()).toBe(2)
       expect(a.id).not.toBe(again.a.id)
     })
@@ -340,10 +506,14 @@ describe("the members' area", () => {
       // Without a log-in, /account sends the user to the log-in page.
       expect(await digestOf(AccountPage())).toMatch(/^NEXT_REDIRECT;\w+;\/account\/login;/)
 
-      expect(await digestOf(signIn(null, loginForm('A@campuscycle.example ', PASSWORD)))).toMatch(/^NEXT_REDIRECT;\w+;\/account;/)
+      expect(await digestOf(signIn(null, loginForm('A@campuscycle.example ', PASSWORD)))).toMatch(
+        /^NEXT_REDIRECT;\w+;\/account;/,
+      )
       expect(jar.get(COOKIE)).toBeTruthy()
       // Logged in, the log-in page sends the member on to /account.
-      expect(await digestOf(LoginPage({ searchParams: Promise.resolve({}) }))).toMatch(/^NEXT_REDIRECT;\w+;\/account;/)
+      expect(await digestOf(LoginPage({ searchParams: Promise.resolve({}) }))).toMatch(
+        /^NEXT_REDIRECT;\w+;\/account;/,
+      )
 
       const page = text(renderToString(await AccountPage()))
       expect(page).toContain('You are logged in as Member A.')
@@ -356,10 +526,16 @@ describe("the members' area", () => {
       expect(page).toContain('Log out')
     })
 
-    it("a wrong password and an unknown e-mail address get the same message, and log nobody in", async () => {
+    it('a wrong password and an unknown e-mail address get the same message, and log nobody in', async () => {
       const { a } = await twoMembers()
-      expect(await signIn(null, loginForm(a.email, 'not-the-password'))).toEqual({ message: NO_MATCH_MESSAGE, email: a.email })
-      expect(await signIn(null, loginForm('nobody@campuscycle.example', PASSWORD))).toEqual({ message: NO_MATCH_MESSAGE, email: 'nobody@campuscycle.example' })
+      expect(await signIn(null, loginForm(a.email, 'not-the-password'))).toEqual({
+        message: NO_MATCH_MESSAGE,
+        email: a.email,
+      })
+      expect(await signIn(null, loginForm('nobody@campuscycle.example', PASSWORD))).toEqual({
+        message: NO_MATCH_MESSAGE,
+        email: 'nobody@campuscycle.example',
+      })
       expect(NO_MATCH_MESSAGE).toBe("That e-mail and password don't match.")
       // Empty fields are named, and the typed address comes back; the password never does.
       expect(await signIn(null, loginForm('', ''))).toEqual({
@@ -367,7 +543,10 @@ describe("the members' area", () => {
         errors: { email: 'Enter your e-mail address.', password: 'Enter your password.' },
         email: '',
       })
-      expect(await signIn(null, loginForm(a.email, ''))).toMatchObject({ errors: { password: 'Enter your password.' }, email: a.email })
+      expect(await signIn(null, loginForm(a.email, ''))).toMatchObject({
+        errors: { password: 'Enter your password.' },
+        email: a.email,
+      })
       expect(jar.size).toBe(0)
       // The log-in page shows the form, with persistent labels.
       const page = text(renderToString(await LoginPage({ searchParams: Promise.resolve({}) })))
@@ -381,7 +560,10 @@ describe("the members' area", () => {
     it("through the API, member A reads only A's bookings and own account, never users or throttle", async () => {
       const { a, b } = await twoMembers()
       const { ofA, ofB, anonymous } = await bookings(a.id, b.id)
-      const { token } = await p.login({ collection: 'members', data: { email: a.email, password: PASSWORD } })
+      const { token } = await p.login({
+        collection: 'members',
+        data: { email: a.email, password: PASSWORD },
+      })
 
       const list = await api('GET', '/api/bookings', { token })
       expect(list.status).toBe(200)
@@ -394,17 +576,32 @@ describe("the members' area", () => {
         expect(response.status).toBe(404)
         expect(await response.text()).not.toMatch(/Booking of B|Booking without account/)
       }
-      for (const path of ['/api/users', '/api/throttle']) expect((await api('GET', path, { token })).status, path).toBe(403)
+      for (const path of ['/api/users', '/api/throttle'])
+        expect((await api('GET', path, { token })).status, path).toBe(403)
       // Members: only A's own record.
-      const members = (await (await api('GET', '/api/members', { token })).json()) as { docs: { id: number }[] }
+      const members = (await (await api('GET', '/api/members', { token })).json()) as {
+        docs: { id: number }[]
+      }
       expect(members.docs.map((doc) => doc.id)).toEqual([a.id])
       expect((await api('GET', `/api/members/${b.id}`, { token })).status).toBe(404)
-      const me = (await (await api('GET', '/api/members/me', { token })).json()) as { user: { id: number } | null }
+      const me = (await (await api('GET', '/api/members/me', { token })).json()) as {
+        user: { id: number } | null
+      }
       expect(me.user?.id).toBe(a.id)
       // No changing bookings, not even A's own.
-      expect((await api('PATCH', `/api/bookings/${ofA.id}`, { token, body: { note: 'changed' } })).status).toBe(403)
+      expect(
+        (await api('PATCH', `/api/bookings/${ofA.id}`, { token, body: { note: 'changed' } }))
+          .status,
+      ).toBe(403)
       expect((await api('DELETE', `/api/bookings/${ofA.id}`, { token })).status).toBe(403)
-      expect((await api('POST', '/api/bookings', { token, body: { timeSlot: ofA.timeSlot, name: 'x', email: 'x@campuscycle.example' } })).status).toBe(403)
+      expect(
+        (
+          await api('POST', '/api/bookings', {
+            token,
+            body: { timeSlot: ofA.timeSlot, name: 'x', email: 'x@campuscycle.example' },
+          })
+        ).status,
+      ).toBe(403)
     })
 
     it("a member can neither see, make nor remove the editors' document locks; an editor still can", async () => {
@@ -412,15 +609,28 @@ describe("the members' area", () => {
       const { clinic } = await bookings(a.id, b.id)
       // A real editor account, so the editor's side goes through the same REST API as the member's.
       const email = `editor-${randomUUID()}@campuscycle.example`
-      const realEditor = await p.create({ collection: 'users', data: { email, password: PASSWORD } })
+      const realEditor = await p.create({
+        collection: 'users',
+        data: { email, password: PASSWORD },
+      })
       const locks = 'payload-locked-documents'
       try {
-        const editorToken = (await p.login({ collection: 'users', data: { email, password: PASSWORD } })).token
-        const memberToken = (await p.login({ collection: 'members', data: { email: a.email, password: PASSWORD } })).token
-        const lockOf = (user: { relationTo: string; value: number }) => ({ document: { relationTo: 'clinics', value: clinic.id }, user })
+        const editorToken = (
+          await p.login({ collection: 'users', data: { email, password: PASSWORD } })
+        ).token
+        const memberToken = (
+          await p.login({ collection: 'members', data: { email: a.email, password: PASSWORD } })
+        ).token
+        const lockOf = (user: { relationTo: string; value: number }) => ({
+          document: { relationTo: 'clinics', value: clinic.id },
+          user,
+        })
 
         // The editor opens the clinic in /admin: Payload records the lock, and the editor reads it back.
-        const made = await api('POST', `/api/${locks}`, { token: editorToken, body: lockOf({ relationTo: 'users', value: realEditor.id }) })
+        const made = await api('POST', `/api/${locks}`, {
+          token: editorToken,
+          body: lockOf({ relationTo: 'users', value: realEditor.id }),
+        })
         expect(made.status).toBe(201)
         const lock = ((await made.json()) as { doc: { id: number } }).doc
         expect((await api('GET', `/api/${locks}`, { token: editorToken })).status).toBe(200)
@@ -429,14 +639,34 @@ describe("the members' area", () => {
         const seen = await api('GET', `/api/${locks}?depth=2`, { token: memberToken })
         expect(seen.status).toBe(403)
         expect(await seen.text()).not.toContain(email)
-        expect((await api('GET', `/api/${locks}/${lock.id}`, { token: memberToken })).status).toBe(403)
-        expect((await api('POST', `/api/${locks}`, { token: memberToken, body: lockOf({ relationTo: 'members', value: a.id }) })).status).toBe(403)
-        expect((await api('PATCH', `/api/${locks}/${lock.id}`, { token: memberToken, body: { globalSlug: 'site-facts' } })).status).toBe(403)
-        expect((await api('DELETE', `/api/${locks}/${lock.id}`, { token: memberToken })).status).toBe(403)
+        expect((await api('GET', `/api/${locks}/${lock.id}`, { token: memberToken })).status).toBe(
+          403,
+        )
+        expect(
+          (
+            await api('POST', `/api/${locks}`, {
+              token: memberToken,
+              body: lockOf({ relationTo: 'members', value: a.id }),
+            })
+          ).status,
+        ).toBe(403)
+        expect(
+          (
+            await api('PATCH', `/api/${locks}/${lock.id}`, {
+              token: memberToken,
+              body: { globalSlug: 'site-facts' },
+            })
+          ).status,
+        ).toBe(403)
+        expect(
+          (await api('DELETE', `/api/${locks}/${lock.id}`, { token: memberToken })).status,
+        ).toBe(403)
         expect((await p.db.count({ collection: locks, where: {} })).totalDocs).toBe(1)
 
         // The editor closes the record: the lock goes.
-        expect((await api('DELETE', `/api/${locks}/${lock.id}`, { token: editorToken })).status).toBe(200)
+        expect(
+          (await api('DELETE', `/api/${locks}/${lock.id}`, { token: editorToken })).status,
+        ).toBe(200)
       } finally {
         await p.db.deleteMany({ collection: locks, where: {} })
         // Straight from the database: the users collection refuses to delete its last editor.
@@ -453,9 +683,15 @@ describe("the members' area", () => {
       expect(p.collections.users.config.access.admin?.({ req })).toBe(false)
       // A changes their own name, never B's account.
       const asA = { overrideAccess: false, user: { ...a, collection: 'members' } }
-      await expect(p.update({ collection: 'members', id: a.id, data: { name: 'A, renamed' }, ...asA })).resolves.toHaveProperty('name', 'A, renamed')
-      await expect(p.update({ collection: 'members', id: b.id, data: { name: 'Changed by A' }, ...asA })).rejects.toThrow()
-      await expect(p.delete({ collection: 'members', id: a.id, ...asA })).rejects.toThrow(/not allowed/)
+      await expect(
+        p.update({ collection: 'members', id: a.id, data: { name: 'A, renamed' }, ...asA }),
+      ).resolves.toHaveProperty('name', 'A, renamed')
+      await expect(
+        p.update({ collection: 'members', id: b.id, data: { name: 'Changed by A' }, ...asA }),
+      ).rejects.toThrow()
+      await expect(p.delete({ collection: 'members', id: a.id, ...asA })).rejects.toThrow(
+        /not allowed/,
+      )
       expect((await p.findByID({ collection: 'members', id: b.id })).name).toBe('Member B')
     })
 
@@ -464,9 +700,19 @@ describe("the members' area", () => {
       const { first } = await bookings(a.id, b.id)
       const send = async (name: string) => {
         const data = new FormData()
-        for (const [field, value] of Object.entries({ clinic: 'test-clinic', requestId: randomUUID(), name, email: 'test@campuscycle.example', timeSlot: String(first.id), member: String(b.id) })) data.append(field, value)
+        for (const [field, value] of Object.entries({
+          clinic: 'test-clinic',
+          requestId: randomUUID(),
+          name,
+          email: 'test@campuscycle.example',
+          timeSlot: String(first.id),
+          member: String(b.id),
+        }))
+          data.append(field, value)
         expect(await digestOf(saveBooking(null, data))).toMatch(/^NEXT_REDIRECT;/)
-        return (await p.find({ collection: 'bookings', where: { name: { equals: name } }, depth: 0 })).docs[0]
+        return (
+          await p.find({ collection: 'bookings', where: { name: { equals: name } }, depth: 0 })
+        ).docs[0]
       }
       // Without a log-in: no member, also not the one the form names.
       expect((await send('Sent without a log-in')).member ?? null).toBeNull()
@@ -482,11 +728,15 @@ describe("the members' area", () => {
       await digestOf(signIn(null, loginForm(a.email, PASSWORD)))
 
       const page = await clinicPage()
-      expect(page).toContain('You are logged in as Member A. This booking will be saved to your account.')
+      expect(page).toContain(
+        'You are logged in as Member A. This booking will be saved to your account.',
+      )
       expect(field(page, 'name')).toContain('value="Member A"')
       expect(field(page, 'email')).toContain(`value="${a.email}"`)
       // The practice-project notice stays where it was.
-      expect(page).toContain('This is a practice project: use made-up details; no one will contact you.')
+      expect(page).toContain(
+        'This is a practice project: use made-up details; no one will contact you.',
+      )
 
       // Their own booking says so, with the way to the rest of them.
       const own = await bookedPage(ofA.id)
@@ -503,10 +753,17 @@ describe("the members' area", () => {
     it('leaves the name field empty for a member whose account has no name, never the e-mail address', async () => {
       const { a, b } = await twoMembers()
       await bookings(a.id, b.id)
-      const nameless = await p.create({ collection: 'members', data: { email: 'c@campuscycle.example', password: PASSWORD }, overrideAccess: false, user: editor })
+      const nameless = await p.create({
+        collection: 'members',
+        data: { email: 'c@campuscycle.example', password: PASSWORD },
+        overrideAccess: false,
+        user: editor,
+      })
       await digestOf(signIn(null, loginForm(nameless.email, PASSWORD)))
       const page = await clinicPage()
-      expect(page).toContain('You are logged in as c@campuscycle.example. This booking will be saved to your account.')
+      expect(page).toContain(
+        'You are logged in as c@campuscycle.example. This booking will be saved to your account.',
+      )
       expect(field(page, 'name')).not.toContain('value="c@campuscycle.example"')
       expect(field(page, 'name')).not.toMatch(/value="[^"]+"/)
       expect(field(page, 'email')).toContain('value="c@campuscycle.example"')
@@ -527,7 +784,9 @@ describe("the members' area", () => {
       const { a } = await twoMembers()
       await digestOf(signIn(null, loginForm(a.email, PASSWORD)))
       const token = jar.get(COOKIE)!
-      expect(await signedInMember(p, new Headers({ cookie: `${COOKIE}=${token}` }))).toMatchObject({ id: a.id })
+      expect(await signedInMember(p, new Headers({ cookie: `${COOKIE}=${token}` }))).toMatchObject({
+        id: a.id,
+      })
       expect(await digestOf(signOut())).toMatch(/^NEXT_REDIRECT;\w+;\/account\/login\?signed-out;/)
       expect(jar.has(COOKIE)).toBe(false)
       // A copy of the old cookie is refused: its log-in was ended on the server too.
@@ -536,7 +795,11 @@ describe("the members' area", () => {
       expect(await digestOf(AccountPage())).toMatch(/^NEXT_REDIRECT;\w+;\/account\/login;/)
       // The log-in page then says so.
       jar.clear()
-      expect(text(renderToString(await LoginPage({ searchParams: Promise.resolve({ 'signed-out': '' }) })))).toContain('You are logged out.')
+      expect(
+        text(
+          renderToString(await LoginPage({ searchParams: Promise.resolve({ 'signed-out': '' }) })),
+        ),
+      ).toContain('You are logged out.')
     })
 
     it('shows "Log in" to nobody in particular, and the member with a way out once they are logged in', async () => {
@@ -571,7 +834,10 @@ describe("the members' area", () => {
         expect(auth).toHaveBeenCalledTimes(1)
         expect(header).toMatch(/<a[^>]*href="\/account\/login"[^>]*>Log in<\/a>/)
         expect(header).not.toContain('Log out')
-        expect(logged).toHaveBeenCalledWith('Could not look up the logged-in member:', expect.objectContaining({ message: 'database down' }))
+        expect(logged).toHaveBeenCalledWith(
+          'Could not look up the logged-in member:',
+          expect.objectContaining({ message: 'database down' }),
+        )
       } finally {
         auth.mockRestore()
         logged.mockRestore()
@@ -582,9 +848,15 @@ describe("the members' area", () => {
 
     it('shows members and bookings.member in /admin', async () => {
       switchOn()
-      const hidden = p.collections.members.config.admin.hidden as (args: { user: unknown }) => boolean
+      const hidden = p.collections.members.config.admin.hidden as (args: {
+        user: unknown
+      }) => boolean
       expect(hidden({ user: editor })).toBe(false)
-      expect(memberFieldAdmin(p)).toEqual({ hidden: false, disableListColumn: false, disableListFilter: false })
+      expect(memberFieldAdmin(p)).toEqual({
+        hidden: false,
+        disableListColumn: false,
+        disableListFilter: false,
+      })
     })
   })
 })
