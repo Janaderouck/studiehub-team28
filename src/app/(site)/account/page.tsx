@@ -40,35 +40,49 @@ export default async function AccountPage() {
     overrideAccess: false,
     user: { ...member, collection: 'members' },
   })
-  const slotIds = bookings.docs.map((booking) => booking.timeSlot).filter((id): id is number => typeof id === 'number')
+  const slotIds = bookings.docs
+    .map((booking) => booking.timeSlot)
+    .filter((id): id is number => typeof id === 'number')
   // Each slot's time and clinic (public content), the clinic with its name and address only.
-  const slots = slotIds.length === 0
-    ? []
-    : (await payload.find({
-        collection: 'timeSlots',
-        where: { id: { in: slotIds } },
-        select: { startsAt: true, clinic: true },
-        populate: { clinics: { name: true, slug: true } },
-        depth: 1,
-        joins: false,
-        pagination: false,
-      })).docs
+  const slots =
+    slotIds.length === 0
+      ? []
+      : (
+          await payload.find({
+            collection: 'timeSlots',
+            where: { id: { in: slotIds } },
+            select: { startsAt: true, clinic: true },
+            populate: { clinics: { name: true, slug: true } },
+            depth: 1,
+            joins: false,
+            pagination: false,
+          })
+        ).docs
   const slotById = new Map(slots.map((slot) => [slot.id, slot]))
   const now = new Date()
   // Soonest first; a booking whose slot no longer exists is left out.
   const rows = bookings.docs
     .map((booking) => ({ booking, slot: slotById.get(booking.timeSlot as number) }))
-    .filter((row): row is { booking: typeof row.booking; slot: NonNullable<typeof row.slot> } => row.slot !== undefined)
+    .filter(
+      (row): row is { booking: typeof row.booking; slot: NonNullable<typeof row.slot> } =>
+        row.slot !== undefined,
+    )
     .sort((a, b) => a.slot.startsAt.localeCompare(b.slot.startsAt))
 
   return (
     <div className="pb-6">
-      <PageTitle title="My bookings" intro={`You are logged in as ${member.name || member.email}.`} tone="blue" />
+      <PageTitle
+        title="My bookings"
+        intro={`You are logged in as ${member.name || member.email}.`}
+        tone="blue"
+      />
       <div className="grid max-w-3xl gap-block">
         {rows.length === 0 ? (
           <Notice label="No bookings yet">
             <p>Bookings you make while logged in show up here.</p>
-            <ButtonLink href="/clinics" variant="secondary" className="mt-2 w-fit">Book a repair clinic slot</ButtonLink>
+            <ButtonLink href="/rooms" variant="secondary" className="mt-2 w-fit">
+              Book a repair clinic slot
+            </ButtonLink>
           </Notice>
         ) : (
           <ul aria-label="Your bookings" className="grid gap-4">
@@ -84,7 +98,7 @@ export default async function AccountPage() {
                   </p>
                   {clinic && (
                     <p className="min-w-0 [overflow-wrap:anywhere]">
-                      <Link href={`/clinics/${clinic.slug}`}>{clinic.name}</Link>
+                      <Link href={`/rooms/${clinic.slug}`}>{clinic.name}</Link>
                     </p>
                   )}
                 </li>
@@ -94,7 +108,9 @@ export default async function AccountPage() {
         )}
         {/* Logging out is a form with a button, not a link: it changes something (ends the log-in). */}
         <form action={signOut}>
-          <Button type="submit" variant="secondary">Log out</Button>
+          <Button type="submit" variant="secondary">
+            Log out
+          </Button>
         </form>
       </div>
     </div>

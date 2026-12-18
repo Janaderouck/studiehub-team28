@@ -6,6 +6,7 @@ import * as migration_20261004_205526_booking_request_id from './20261004_205526
 import * as migration_20261004_222941_members_area from './20261004_222941_members_area';
 import * as migration_20261210_135104_remove_example from './20261210_135104_remove_example';
 import * as migration_20261217_141645_room_capacity from './20261217_141645_room_capacity';
+import * as migration_20261218_132441_studiehub_collections from './20261218_132441_studiehub_collections';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261217_141645_room_capacity.up,
     down: migration_20261217_141645_room_capacity.down,
-    name: '20261217_141645_room_capacity'
+    name: '20261217_141645_room_capacity',
+  },
+  {
+    up: migration_20261218_132441_studiehub_collections.up,
+    down: migration_20261218_132441_studiehub_collections.down,
+    name: '20261218_132441_studiehub_collections'
   },
 ];

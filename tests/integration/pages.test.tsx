@@ -9,7 +9,12 @@ import type { Payload } from 'payload'
 import { CAMPUS_CYCLE, SITE_NAME } from '../../src/content/campus-cycle'
 import { PAGES, seed } from '../../src/seed/seed'
 import { EXAMPLE } from '../setup/example'
-import { forgetExampleAdded, getTestPayload, resetCollections, resetSiteFacts } from '../setup/payload'
+import {
+  forgetExampleAdded,
+  getTestPayload,
+  resetCollections,
+  resetSiteFacts,
+} from '../setup/payload'
 import { refuseUnlessThrowAwayTestDatabase } from '../setup/safety'
 
 // The navigation asks Next.js which address is open (usePathname). Outside a running Next.js server
@@ -24,7 +29,7 @@ import HomePage from '../../src/app/(site)/page'
 import PlainPage, { generateMetadata } from '../../src/app/(site)/[slug]/page'
 import DeeperAddress from '../../src/app/(site)/[slug]/[...rest]/page'
 import ContactPage, { generateMetadata as contactMetadata } from '../../src/app/(site)/contact/page'
-import ClinicsPage from '../../src/app/(site)/clinics/page'
+import ClinicsPage from '../../src/app/(site)/rooms/page'
 import NotFound from '../../src/app/(site)/not-found'
 import { Header } from '../../src/components/site/Header'
 import { Footer } from '../../src/components/site/Footer'
@@ -34,7 +39,16 @@ import { tabTitle } from '../setup/title'
 refuseUnlessThrowAwayTestDatabase()
 
 // Only the example collections this copy still has (tests/setup/example.ts).
-const clean = ['bookings', 'timeSlots', 'clinics', ...(EXAMPLE.workshops ? ['workshops', 'topics'] : []), ...(EXAMPLE.repairs ? ['repairs'] : []), 'pages', 'media', 'users']
+const clean = [
+  'bookings',
+  'timeSlots',
+  'clinics',
+  ...(EXAMPLE.workshops ? ['workshops', 'topics'] : []),
+  ...(EXAMPLE.repairs ? ['repairs'] : []),
+  'pages',
+  'media',
+  'users',
+]
 
 // A page's texts as the seed writes them (src/seed/seed.ts), so a site that rewrote them still passes.
 const seeded = (slug: string) => {
@@ -48,7 +62,8 @@ async function resetAll(p: Payload) {
   await forgetExampleAdded()
   await resetSiteFacts()
   const folder = String(p.collections.media.config.upload.staticDir)
-  for (const name of readdirSync(folder)) rmSync(path.join(folder, name), { recursive: true, force: true })
+  for (const name of readdirSync(folder))
+    rmSync(path.join(folder, name), { recursive: true, force: true })
 }
 
 const html = (element: React.ReactElement) => renderToString(element)
@@ -74,7 +89,7 @@ describe('the public pages', () => {
   })
   afterAll(async () => resetAll(p))
 
-  it("home: the home page record's title, and \"opens soon\" while there is no clinic", async () => {
+  it('home: the home page record\'s title, and "opens soon" while there is no clinic', async () => {
     const page = html(await HomePage())
     expect(page).toContain(seeded('home').title)
     expect(page).toContain('The repair clinic opens soon')
@@ -83,23 +98,29 @@ describe('the public pages', () => {
     expect(page).toContain(CAMPUS_CYCLE.pricingRule)
   })
 
-  it.runIf(EXAMPLE.workshops)('home: the way to the workshops, each with its price and day, and the topics as quick links', async () => {
-    const page = html(await HomePage())
-    expect(page).toContain('href="/workshops"')
-    // Each workshop links to its own page, with its price and day from its record.
-    expect(page).toContain('href="/workshops/repair-a-puncture"')
-    expect(page).toContain('EUR 15')
-    expect(page).toContain('Tuesday')
-    // The topics are quick links into the filtered workshop list.
-    expect(page).toContain('href="/workshops?topic=tyres-and-wheels"')
-  })
+  it.runIf(EXAMPLE.workshops)(
+    'home: the way to the workshops, each with its price and day, and the topics as quick links',
+    async () => {
+      const page = html(await HomePage())
+      expect(page).toContain('href="/workshops"')
+      // Each workshop links to its own page, with its price and day from its record.
+      expect(page).toContain('href="/workshops/repair-a-puncture"')
+      expect(page).toContain('EUR 15')
+      expect(page).toContain('Tuesday')
+      // The topics are quick links into the filtered workshop list.
+      expect(page).toContain('href="/workshops?topic=tyres-and-wheels"')
+    },
+  )
 
   it('one source per fact: a pricing rule changed in Site facts shows on the home page; a changed e-mail on Contact', async () => {
     const before = await p.findGlobal({ slug: 'site-facts' })
     try {
       await p.updateGlobal({
         slug: 'site-facts',
-        data: { pricingRule: 'Parts cost extra (changed by an editor).', email: 'workshops@changed.example' },
+        data: {
+          pricingRule: 'Parts cost extra (changed by an editor).',
+          email: 'workshops@changed.example',
+        },
         overrideAccess: true,
       })
       const home = html(await HomePage())
@@ -124,7 +145,9 @@ describe('the public pages', () => {
     expect(page).toContain(seeded('contact').intro)
     // The labelled list, without its classes: the e-mail address as a link, then the place.
     const list = page.replace(/ class="[^"]*"/g, '')
-    expect(list).toContain(`<dt>E-mail</dt><dd><a href="mailto:${CAMPUS_CYCLE.email}">${CAMPUS_CYCLE.email}</a></dd>`)
+    expect(list).toContain(
+      `<dt>E-mail</dt><dd><a href="mailto:${CAMPUS_CYCLE.email}">${CAMPUS_CYCLE.email}</a></dd>`,
+    )
     expect(list).toContain(`<dt>Place</dt><dd>${CAMPUS_CYCLE.place}</dd>`)
     expect(await tabTitle(contactMetadata())).toBe(`${seeded('contact').title} · ${SITE_NAME}`)
   })
@@ -175,7 +198,9 @@ describe('the public pages', () => {
     const page = html(await PlainPage(params('about')))
     expect(page).toContain(seeded('about').title)
     expect(page).toContain('Photo credits')
-    expect(await tabTitle(generateMetadata(params('about')))).toBe(`${seeded('about').title} · ${SITE_NAME}`)
+    expect(await tabTitle(generateMetadata(params('about')))).toBe(
+      `${seeded('about').title} · ${SITE_NAME}`,
+    )
   })
 
   it('an unknown page calls notFound(); /home is sent to / (the home page has its own address)', async () => {
@@ -188,7 +213,10 @@ describe('the public pages', () => {
     try {
       const home = html(await HomePage())
       const contact = html(await ContactPage())
-      for (const [name, page] of [['home', home], ['contact', contact]]) {
+      for (const [name, page] of [
+        ['home', home],
+        ['contact', contact],
+      ]) {
         expect(page, name).not.toMatch(/undefined|null/)
         expect(page, name).not.toContain('mailto:')
       }
@@ -203,7 +231,8 @@ describe('the public pages', () => {
   })
 
   it('/contact gives the 404 when its page record is missing', async () => {
-    const contact = (await p.find({ collection: 'pages', where: { slug: { equals: 'contact' } } })).docs[0]
+    const contact = (await p.find({ collection: 'pages', where: { slug: { equals: 'contact' } } }))
+      .docs[0]
     await p.delete({ collection: 'pages', id: contact.id })
     try {
       expect(await digestOf(ContactPage())).toBe('NEXT_HTTP_ERROR_FALLBACK;404')
@@ -213,7 +242,9 @@ describe('the public pages', () => {
   })
 
   it('a deeper unknown address, such as /about/old or /a/b/c, calls notFound() too', async () => {
-    expect(await digestOf(Promise.resolve().then(() => DeeperAddress()))).toBe('NEXT_HTTP_ERROR_FALLBACK;404')
+    expect(await digestOf(Promise.resolve().then(() => DeeperAddress()))).toBe(
+      'NEXT_HTTP_ERROR_FALLBACK;404',
+    )
   })
 
   it('the 404 page offers a way back to Home (and to the workshops while the site has them)', () => {
@@ -238,12 +269,16 @@ describe('the public pages', () => {
     // area is on), so the test awaits it and renders what it returns.
     const header = html(await Header())
     expect(header).toContain('aria-label="Main"')
-    expect(header).toMatch(/<a[^>]*aria-current="page"[^>]*href="\/about"|<a[^>]*href="\/about"[^>]*aria-current="page"/)
+    expect(header).toMatch(
+      /<a[^>]*aria-current="page"[^>]*href="\/about"|<a[^>]*href="\/about"[^>]*aria-current="page"/,
+    )
     expect(header.match(/aria-current=/g)).toHaveLength(1)
     // The repair clinic's own pages count as being in the "Repair clinic" part of the site.
     where.pathname = '/clinics/saturday-repair-clinic'
     const inClinic = html(await Header())
-    expect(inClinic).toMatch(/<a[^>]*href="\/clinics"[^>]*aria-current="true"|<a[^>]*aria-current="true"[^>]*href="\/clinics"/)
+    expect(inClinic).toMatch(
+      /<a[^>]*href="\/clinics"[^>]*aria-current="true"|<a[^>]*aria-current="true"[^>]*href="\/clinics"/,
+    )
     expect(html(await Header())).toContain('Skip to main content')
   })
 })

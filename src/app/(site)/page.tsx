@@ -22,10 +22,20 @@ const HOME_IMAGE = 'workshop-tools'
 export default async function HomePage() {
   const payload = await getPayload({ config })
   // One after the other, not all at once: simple to read, and quick enough for a page this small.
-  const home = (await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1 })).docs[0]
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: HOME_IMAGE } }, limit: 1 })).docs[0]
+  const home = (
+    await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1 })
+  ).docs[0]
+  const picture = (
+    await payload.find({
+      collection: 'media',
+      where: { filename: { contains: HOME_IMAGE } },
+      limit: 1,
+    })
+  ).docs[0]
   // The newest clinic: the one a user can book now.
-  const clinic = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })).docs[0]
+  const clinic = (
+    await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })
+  ).docs[0]
   // The facts several pages share, such as the pricing rule (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
@@ -36,7 +46,7 @@ export default async function HomePage() {
         text={home?.intro}
         image={imageFrom(picture)}
         actions={
-          <ButtonLink href={clinic ? `/clinics/${clinic.slug}` : '/clinics'} size="lg">
+          <ButtonLink href={clinic ? `/rooms/${clinic.slug}` : '/rooms'} size="lg">
             Repair clinic
           </ButtonLink>
         }
@@ -45,17 +55,26 @@ export default async function HomePage() {
       <section aria-labelledby="clinic" className="grid gap-block">
         <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
           <Badge tone="coral">Let us fix it</Badge>
-          <h2 id="clinic" className="text-2xl">Repair clinic</h2>
+          <h2 id="clinic" className="text-2xl">
+            Repair clinic
+          </h2>
           {clinic ? (
             <>
-              <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
+              <p className="font-semibold">
+                {clinic.name} · {formatWhen(clinic)}
+              </p>
               <p>{clinic.summary}</p>
-              <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
+              <ButtonLink href={`/rooms/${clinic.slug}`} className="w-fit">
+                Book a time slot
+              </ButtonLink>
             </>
           ) : (
             <>
               <p className="font-semibold">The repair clinic opens soon</p>
-              <p>When it opens, you can book a time slot here and bring your bicycle for a check or a repair.</p>
+              <p>
+                When it opens, you can book a time slot here and bring your bicycle for a check or a
+                repair.
+              </p>
             </>
           )}
         </div>

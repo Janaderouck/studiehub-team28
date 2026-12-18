@@ -57,13 +57,13 @@ export default async function ClinicsPage() {
             <li key={clinic.id} className="grid">
               <FramedCard
                 title={clinic.name}
-                href={`/clinics/${clinic.slug}`}
+                href={`/rooms/${clinic.slug}`}
                 accent="coral"
                 headingLevel="h2"
               >
                 <p className="font-semibold">{formatWhen(clinic)}</p>
                 <p>{clinic.summary}</p>
-                <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">
+                <ButtonLink href={`/rooms/${clinic.slug}`} className="w-fit">
                   Book a time slot
                 </ButtonLink>
               </FramedCard>
