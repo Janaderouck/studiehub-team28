@@ -16,5 +16,11 @@ export const Locations: CollectionConfig = {
     { name: 'address', type: 'text', required: true },
     { name: 'openingHours', label: 'Opening hours', type: 'text' },
     { name: 'description', type: 'textarea' },
+    {
+      name: 'rooms',
+      type: 'join',
+      collection: 'clinics',
+      on: 'location',
+    },
   ],
 }

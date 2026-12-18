@@ -68,5 +68,15 @@ export const Clinics: CollectionConfig = {
       relationTo: 'facilities',
       hasMany: true,
     },
+    {
+      name: 'location',
+      type: 'relationship',
+      relationTo: 'locations',
+    },
+    {
+      name: 'roomType',
+      type: 'relationship',
+      relationTo: 'room-types',
+    },
   ],
 }
