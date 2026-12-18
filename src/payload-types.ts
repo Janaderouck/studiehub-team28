@@ -92,6 +92,9 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    facilities: {
+      rooms: 'clinics';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -281,6 +284,7 @@ export interface Clinic {
     hasNextPage?: boolean;
     totalDocs?: number;
   };
+  facilities?: (number | Facility)[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -370,6 +374,11 @@ export interface Facility {
    */
   slug: string;
   description?: string | null;
+  rooms?: {
+    docs?: (number | Clinic)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -625,6 +634,7 @@ export interface ClinicsSelect<T extends boolean = true> {
   summary?: T;
   capacity?: T;
   timeSlots?: T;
+  facilities?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -663,6 +673,7 @@ export interface FacilitiesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  rooms?: T;
   updatedAt?: T;
   createdAt?: T;
 }

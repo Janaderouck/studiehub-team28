@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils'
 
 const LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/rooms', label: 'Repair clinic' },
+  { href: '/rooms', label: 'Study rooms' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
   { href: '/opening-hours', label: 'Opening hours' },
@@ -27,7 +27,7 @@ const ACCOUNT_LINK = { href: '/account', label: 'My bookings' }
 const LOGIN_LINK = { href: '/account/login', label: 'Log in' }
 
 // "page": this exact page is open. "true": a page inside this part of the site is open, for example
-// one clinic's page under Repair clinic.
+// one clinic's page under Study rooms.
 function currentFor(href: string, pathname: string): 'page' | 'true' | undefined {
   if (pathname === href) return 'page'
   if (href === '/') return undefined
