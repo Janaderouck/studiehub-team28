@@ -47,7 +47,7 @@ export default async function HomePage() {
         image={imageFrom(picture)}
         actions={
           <ButtonLink href={clinic ? `/rooms/${clinic.slug}` : '/rooms'} size="lg">
-            Repair clinic
+            Study rooms
           </ButtonLink>
         }
       />
@@ -56,7 +56,7 @@ export default async function HomePage() {
         <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
           <Badge tone="coral">Let us fix it</Badge>
           <h2 id="clinic" className="text-2xl">
-            Repair clinic
+            Study rooms
           </h2>
           {clinic ? (
             <>

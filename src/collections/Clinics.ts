@@ -62,5 +62,11 @@ export const Clinics: CollectionConfig = {
       collection: 'timeSlots',
       on: 'clinic',
     },
+    {
+      name: 'facilities',
+      type: 'relationship',
+      relationTo: 'facilities',
+      hasMany: true,
+    },
   ],
 }
