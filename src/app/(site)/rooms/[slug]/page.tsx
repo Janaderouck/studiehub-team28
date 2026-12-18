@@ -7,6 +7,7 @@
 import { randomUUID } from 'node:crypto'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { cache } from 'react'
@@ -155,7 +156,18 @@ export default async function ClinicPage({ params }: Props) {
               <>
                 <dt className="text-ink-soft">Facilities</dt>
                 <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">
-                  {facilities.map((facility) => facility.name).join(', ')}
+                  <ul className="grid gap-1">
+                    {facilities.map((facility) => (
+                      <li key={facility.id}>
+                        <Link
+                          href={`/facilities/${facility.slug}`}
+                          className="underline hover:no-underline"
+                        >
+                          {facility.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </dd>
               </>
             )}
