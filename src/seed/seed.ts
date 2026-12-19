@@ -49,7 +49,7 @@ const IMAGES = [
   // The home page's picture.
   {
     filename: 'workshop-tools.jpg',
-    alt: 'A workshop wall full of bicycle tools: spanners, pliers and other tools hanging above a workbench',
+    alt: 'A workshop wall full of tools: spanners, pliers and other tools hanging above a workbench',
   },
   // The clinic page's picture: the clinic itself is not in the seed, but its photo is ready for it.
   {

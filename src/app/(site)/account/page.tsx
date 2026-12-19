@@ -81,7 +81,7 @@ export default async function AccountPage() {
           <Notice label="No bookings yet">
             <p>Bookings you make while logged in show up here.</p>
             <ButtonLink href="/rooms" variant="secondary" className="mt-2 w-fit">
-              Book a repair clinic slot
+              Book a time slot
             </ButtonLink>
           </Notice>
         ) : (

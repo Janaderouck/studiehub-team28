@@ -1,6 +1,10 @@
 import type { CollectionConfig } from 'payload'
 import { editorsOnlyField, isEditor, publicContent } from '../access'
-import { preventCapacityReduction, preventDependentDeletion, requireExistingRelation } from '../lib/modelIntegrity'
+import {
+  preventCapacityReduction,
+  preventDependentDeletion,
+  requireExistingRelation,
+} from '../lib/modelIntegrity'
 import { SITE_TIME_ZONE } from '../lib/format'
 import { positiveInteger } from './fields'
 
@@ -12,7 +16,11 @@ import { positiveInteger } from './fields'
 export function brusselsTime(startsAt: string | Date | null | undefined): string {
   const date = new Date(startsAt ?? Number.NaN)
   if (Number.isNaN(date.getTime())) return 'Time slot'
-  return new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, dateStyle: 'medium', timeStyle: 'short' }).format(date)
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: SITE_TIME_ZONE,
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(date)
 }
 
 // One bookable half hour of a clinic.
@@ -34,7 +42,11 @@ export const TimeSlots: CollectionConfig = {
       ),
     ],
     beforeChange: [
-      requireExistingRelation('clinic', 'clinics', 'This clinic no longer exists. Choose another clinic.'),
+      requireExistingRelation(
+        'clinic',
+        'clinics',
+        'This clinic no longer exists. Choose another clinic.',
+      ),
       preventCapacityReduction,
     ],
     afterRead: [
@@ -77,7 +89,7 @@ export const TimeSlots: CollectionConfig = {
       min: 1,
       validate: positiveInteger,
       admin: {
-        description: 'How many bicycles can be booked in this time slot. The clinic takes 2.',
+        description: 'How many study sessions can be booked in this time slot. The clinic takes 2.',
       },
     },
     // Not stored: worked out from startsAt every time a time slot is read, for the list in /admin.
