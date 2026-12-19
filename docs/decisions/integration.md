@@ -112,3 +112,24 @@ privacy page says so. When the service is down, the page still shows the address
 - **Who maintains it:** Senne (releases and repository) and Keanu (informational task) check that the marker coordinates and `/privacy` notice stay accurate.
 - **What we give up:** We give up custom styling and a service-level guarantee (SLA), because OpenStreetMap's default servers are donation-funded with fair-use limits for high-traffic or commercial sites.
 - **How we could leave the service later:** Delete the `<iframe>` and map link from
+- **How we could leave the service later:** Delete the `<iframe>` and map link from `src/app/(site)/contact/page.tsx` (leaving the address as plain text) and remove the OpenStreetMap note from `/privacy`.
+
+- **The personal data that leaves our site, and whether it needs a cookie banner:** When `/contact` loads, the browser requests the map from `openstreetmap.org`, which receives each visitor's IP address and basic browser request headers. We state this clearly on `/privacy`. No cookies are needed for our own site, and the iframe is set to `loading="lazy"` so it only loads when a visitor scrolls to it.
+
+- **What happens to our site when the service is down:** The rest of `/contact` still works normally and displays the campus address, opening hours and e-mail as plain text, along with the fallback link.
+ 
+## Facts read on
+ 
+| Page | Its link | Read on |
+
+| --- | --- | --- |
+
+| Using OpenStreetMap – OpenStreetMap Wiki | https://wiki.openstreetmap.org/wiki/Using_OpenStreetMap | 16 December 2026 |
+
+| Export (Embeddable HTML) – OpenStreetMap Wiki | https://wiki.openstreetmap.org/wiki/Export | 16 December 2026 |
+ 
+## Review when
+ 
+We will review this decision when StudieHub changes location in Ghent, when traffic outgrows OpenStreetMap's fair-use policy, or when the embedded map stops loading on the live site.
+Using OpenStreetMap - OpenStreetMap Wiki
+ 
