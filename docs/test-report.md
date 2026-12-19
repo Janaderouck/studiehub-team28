@@ -116,13 +116,14 @@ and a child without asking.
  
 - **Finding:** 1
 
-- **Fixed or not fixed:** Fixed, so students can see room capacity and facilities earlier on `/rooms` and easily reset filters when choosing a room.
+- **Fixed or not fixed:** Fixed, so students can see room capacity directly on `/rooms` before opening a room.
 
-- **What we changed:** On the `/rooms` overview page, each room card now shows its capacity and available facilities directly (so users do not have to open each room first), and a **Show all rooms** reset link appears next to the filter button whenever a filter is active.
+- **What we changed:** Added capacity to the study room cards on the `/rooms` overview page.
 
-- **Pull request:** `#<vul-PR-nummer-in>`
+- **Pull request:** `#10`
 
 - **Retest:** Retest: planned before the final hand-in.
+ 
  
 ## The release check
  
