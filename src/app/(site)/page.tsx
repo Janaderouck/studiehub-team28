@@ -54,7 +54,7 @@ export default async function HomePage() {
 
       <section aria-labelledby="clinic" className="grid gap-block">
         <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
-          <Badge tone="coral">Let us fix it</Badge>
+          <Badge tone="coral">Book a spot</Badge>
           <h2 id="clinic" className="text-2xl">
             Study rooms
           </h2>
@@ -70,10 +70,10 @@ export default async function HomePage() {
             </>
           ) : (
             <>
-              <p className="font-semibold">The repair clinic opens soon</p>
+              <p className="font-semibold">New study rooms open soon</p>
               <p>
-                When it opens, you can book a time slot here and bring your bicycle for a check or a
-                repair.
+                When it opens, you can book a time slot here and bring your laptop or books to
+                study.
               </p>
             </>
           )}

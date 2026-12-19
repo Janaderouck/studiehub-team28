@@ -34,7 +34,7 @@ export const CAMPUS_CYCLE = {
   place: 'Studiehall A, Student Centre Gent',
   email: 'hello@studiehub.example',
   pricingRule:
-    'Tools, a tutor and standard parts are included. Bring your own parts and pay EUR 5 less per bicycle.',
+    'Free access to quiet study spaces, Wi-Fi and power outlets for students. Tutoring sessions are free when booked in advance.',
   // The clinic is NOT in the seed: you add it yourself in /admin (a later exercise in the course asks
   // you to add it), with its time slots. These are the agreed facts for it: Saturday 15:00 to 17:00,
   // four 30-minute slots, two bicycles per slot.

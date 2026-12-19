@@ -235,7 +235,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example quiet-study-room. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   intro?: string | null;
@@ -265,7 +265,7 @@ export interface Clinic {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example quiet-study-room. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
@@ -305,7 +305,7 @@ export interface TimeSlot {
   clinic: number | Clinic;
   startsAt: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * How many study sessions can be booked in this time slot. The clinic takes 2.
    */
   places: number;
   label?: string | null;
@@ -379,7 +379,7 @@ export interface Facility {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example quiet-study-room. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   description?: string | null;
@@ -399,7 +399,7 @@ export interface Location {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example quiet-study-room. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   address: string;
@@ -421,7 +421,7 @@ export interface RoomType {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example quiet-study-room. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   description?: string | null;
@@ -442,7 +442,7 @@ export interface Announcement {
   id: number;
   title: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example quiet-study-room. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   message: string;

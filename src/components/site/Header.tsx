@@ -7,7 +7,7 @@
 // links are in MainNav.tsx.
 import { headers } from 'next/headers'
 import Link from 'next/link'
-import { Bike } from 'lucide-react'
+import { BookOpen } from 'lucide-react'
 import { getPayload } from 'payload'
 import { signOut } from '@/app/(site)/account/actions'
 import { Button } from '@/components/ui/button'
@@ -52,7 +52,7 @@ export async function Header() {
             className="flex min-h-11 items-center gap-3 font-heading text-xl font-black text-ink no-underline"
           >
             <span className="framed grid size-10 place-items-center rounded-control bg-yellow-tint [--offset-size:3px]">
-              <Bike aria-hidden="true" className="size-6" strokeWidth={2.25} />
+              <BookOpen aria-hidden="true" className="size-6" strokeWidth={2.25} />
             </span>
             {SITE_NAME}
           </Link>
@@ -63,7 +63,9 @@ export async function Header() {
             // Who is logged in, with the way out next to it, on every page of the site.
             <form action={signOut} className="flex min-h-11 flex-wrap items-center gap-3">
               <span className="font-semibold">{member.name || member.email}</span>
-              <Button type="submit" variant="secondary">Log out</Button>
+              <Button type="submit" variant="secondary">
+                Log out
+              </Button>
             </form>
           )}
         </div>
