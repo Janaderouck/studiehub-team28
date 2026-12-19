@@ -169,6 +169,20 @@ steps on the live site without asking you.
 **Task 2:** Check study room details and facilities before booking (informational)
 
 1. On the Home page (`/`), the user chooses **Study rooms** in the menu.
+<<<<<<< Updated upstream
 2. The user opens a study room (`/rooms/<slug>`).
 3. On the study room page, the user reads the schedule, summary, capacity and linked facilities, and can click a facility link to see which other study rooms have that same facility.
 4. The user now knows whether the room matches their needs before deciding to book.
+=======
+2. The Study rooms list (`/study-rooms`) shows the available rooms. The user opens a room.
+3. The study room page (`/study-rooms/<slug>`) shows the time slots with their remaining seat counts. A full slot says **Full** and cannot be chosen.
+4. The user selects an open time slot, fills in a made-up name, a test e-mail address and an optional note, and clicks the submit button to book.
+5. The confirmation page (`/study-rooms/<slug>/booked`) opens and says the booking is saved (with a notice that this is a practice project using made-up details), and the remaining seat count decreases by 1.
+**Task 2:** Check study room details and facilities before booking (informational)
+
+
+1. On the Home page (`/`), the user chooses **Study rooms** (or **Facilities**) in the menu.
+2. The user opens a study room (`/study-rooms/<slug>`), or opens a facility (`/facilities/<slug>`) and clicks a study room listed there.
+3. On the study room page, the user reads the location, opening hours, linked facilities, quiet-study rules and "What to bring" list.
+4. The user now knows where the room is, when it is open, what equipment is available and what rules apply before booking.
+>>>>>>> Stashed changes

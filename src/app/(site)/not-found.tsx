@@ -18,7 +18,7 @@ export default function NotFound() {
       <div className="flex flex-wrap gap-3 px-6 sm:px-10 lg:px-14">
         <ButtonLink href="/">Go to the home page</ButtonLink>
         <ButtonLink href="/rooms" variant="secondary">
-          See the repair clinic
+          See the study rooms
         </ButtonLink>
       </div>
     </div>
