@@ -80,6 +80,11 @@ export default async function ClinicsPage() {
                       <span className="font-semibold">Room type:</span> {roomType.name}
                     </p>
                   )}
+                  {clinic.capacity && (
+                    <p>
+                      <span className="font-semibold">Capacity:</span> Fits {clinic.capacity} people
+                    </p>
+                  )}
                   {facilities.length > 0 && (
                     <p>
                       <span className="font-semibold">Facilities:</span>{' '}
