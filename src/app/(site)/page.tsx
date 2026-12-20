@@ -1,7 +1,7 @@
-// The home page. It shows what a user comes to do: book the repair clinic. Everything on it comes from
-// the records editors keep in /admin (the home page's title and intro, the clinic, and the pricing rule
-// in the Site facts global), never from a copy typed here, so a fact changed in /admin is right on
-// every page at once.
+// The home page. It shows what a user comes to do: book a study room. Everything on it comes from
+// the records editors keep in /admin (the home page's title and intro, the room, announcements, and
+// the pricing rule in the Site facts global), never from a copy typed here, so a fact changed in
+// /admin is right on every page at once.
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
 import { Hero } from '@/components/site/Hero'
@@ -22,10 +22,27 @@ const HOME_IMAGE = 'workshop-tools'
 export default async function HomePage() {
   const payload = await getPayload({ config })
   // One after the other, not all at once: simple to read, and quick enough for a page this small.
-  const home = (await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1 })).docs[0]
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: HOME_IMAGE } }, limit: 1 })).docs[0]
+  const home = (
+    await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1 })
+  ).docs[0]
+  const picture = (
+    await payload.find({
+      collection: 'media',
+      where: { filename: { contains: HOME_IMAGE } },
+      limit: 1,
+    })
+  ).docs[0]
   // The newest clinic: the one a user can book now.
-  const clinic = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })).docs[0]
+  const clinic = (
+    await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })
+  ).docs[0]
+  // The newest announcements from /admin.
+  const { docs: announcements } = await payload.find({
+    collection: 'announcements',
+    sort: '-publishedAt',
+    depth: 0,
+    limit: 3,
+  })
   // The facts several pages share, such as the pricing rule (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
@@ -36,24 +53,38 @@ export default async function HomePage() {
         text={home?.intro}
         image={imageFrom(picture)}
         actions={
-          <ButtonLink href={clinic ? `/clinics/${clinic.slug}` : '/clinics'} size="lg">
-            Repair clinic
+          <ButtonLink href={clinic ? `/rooms/${clinic.slug}` : '/rooms'} size="lg">
+            Study rooms
           </ButtonLink>
         }
       />
 
-      <section
-        aria-labelledby="clinic"
-        className="grid items-start gap-8 lg:grid-cols-2"
-      >
-        <div className="grid content-start gap-5 rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-10">
-          <Badge tone="coral">Let us fix it</Badge>
-          <h2 id="clinic" className="text-2xl font-bold tracking-tight sm:text-3xl">
-           Repair clinic
+    
+    {announcements.length > 0 && (
+  <section aria-labelledby="announcements" className="grid gap-3">
+    <h2 id="announcements" className="text-2xl">
+      Announcements
+    </h2>
+    {announcements.map((announcement) => (
+      <Notice key={announcement.id}>
+        <p className="font-semibold">{announcement.title}</p>
+        {announcement.message && <p>{announcement.message}</p>}
+      </Notice>
+    ))}
+  </section>
+)}
+      
+      <section aria-labelledby="clinic" className="grid gap-block">
+        <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
+          <Badge tone="coral">Book a spot</Badge>
+          <h2 id="clinic" className="text-2xl">
+            Study rooms
           </h2>
           {clinic ? (
             <>
-              <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
+              <p className="font-semibold">
+                {clinic.name} · {formatWhen(clinic)}
+              </p>
               <p>{clinic.summary}</p>
               <ButtonLink
                 href={`/clinics/${clinic.slug}`}
@@ -64,8 +95,11 @@ export default async function HomePage() {
             </>
           ) : (
             <>
-              <p className="font-semibold">The repair clinic opens soon</p>
-              <p>When it opens, you can book a time slot here and bring your bicycle for a check or a repair.</p>
+              <p className="font-semibold">New study rooms open soon</p>
+              <p>
+                When it opens, you can book a time slot here and bring your laptop or books to
+                study.
+              </p>
             </>
           )}
         </div>

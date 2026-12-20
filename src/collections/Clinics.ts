@@ -6,6 +6,7 @@ import { day, slug, startTime } from './fields'
 // The Saturday repair clinic: when and where it happens. Its bookable times are in Time Slots.
 export const Clinics: CollectionConfig = {
   slug: 'clinics',
+  labels: { singular: 'Room', plural: 'Rooms' },
   admin: {
     useAsTitle: 'name',
   },
@@ -60,6 +61,22 @@ export const Clinics: CollectionConfig = {
       type: 'join',
       collection: 'timeSlots',
       on: 'clinic',
+    },
+    {
+      name: 'facilities',
+      type: 'relationship',
+      relationTo: 'facilities',
+      hasMany: true,
+    },
+    {
+      name: 'location',
+      type: 'relationship',
+      relationTo: 'locations',
+    },
+    {
+      name: 'roomType',
+      type: 'relationship',
+      relationTo: 'room-types',
     },
   ],
 }

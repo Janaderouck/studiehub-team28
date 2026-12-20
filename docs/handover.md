@@ -18,7 +18,7 @@ In a team, write under the title who wrote this document, by first name or GitHu
 
 ## Who owns what
 
-<table width="100%"><tr></tr><tr><td>We will review this decision when StudieHub changes location in Ghent, when traffic outgrows OpenStreetMap's fair-use policy, or when the embedded map stops loading on the live site.
+<table width="100%"><tr></tr><tr><td>
 
 **Guidance.** Start with where everything is. Then fill in the first table: for each service, the
 name of the account that owns it. Secrets stay in Vercel's settings and in `.env.local` on your own
@@ -32,19 +32,15 @@ repository must be transferred to the library before that member leaves.
 - **Live site:** `https://studiehub-groupproject.vercel.app`
  
 - **Repository:** `https://github.com/Janaderouck/studiehub-team28`
-GitHub - Janaderouck/studiehub-team28
-Contribute to Janaderouck/studiehub-team28 development by creating an account on GitHub.
  
 - **Admin screen:** `https://studiehub-groupproject.vercel.app/admin`
-Dashboard
-Payload is a headless CMS and application framework built with TypeScript, Node.js, and React.
  
 
 | Service | What it holds | Owner (account name, not the password) |
 | --- | --- | --- |
-| GitHub | the code | `Janaderouck` (team member account; Jana, Senne and Keanu collaborate as Team 28) | 
-| Vercel | the live site and its settings | Team member Vercel account linked to `Janaderouck/studiehub-team28` *(replace with exact account name if different)* | 
-| Neon | the database (connected through Vercel) | Connected via the team's Vercel project (no credentials stored here) | 
+| GitHub | the code | `Janaderouck` (team member account; Jana, Senne and Keanu collaborate as Team 28) |
+| Vercel | the live site and its settings | `Janaderouck` (Vercel project linked to `Janaderouck/studiehub-team28`) |
+| Neon | the database (connected through Vercel) | Connected via the team's Vercel project (no credentials stored here) |
 | Vercel Blob | the images | Connected via the team's Vercel project (no credentials stored here) |
  
 
@@ -72,11 +68,12 @@ without help.
 
 | Responsibility | Owner (a role) | Who can log in | Last tested |
 | --- | --- | --- | --- |
-| Content | Content model and data lead (Jana) | Editors in `/admin` (Team 28) | *(Fill in date of last `/admin` content edit, or "never")* | 
-| Access | Releases and repository lead (Senne) | `Janaderouck` (GitHub) and Vercel project owner; editors in `/admin` | never | 
-| Updates | Releases and repository lead (Senne) | `Janaderouck` (GitHub) and Vercel project owner | never | | Monitoring | Research and testing lead (Senne) | Team 28 members in Vercel Analytics and `/admin` | never | 
-| Backup and restore | (Keanu) | Neon / Vercel project owner only | never | 
-| Ownership | (Keanu) | `Janaderouck` (GitHub) and Vercel project owner | never |
+| Content | Content model and data lead (Jana) | Editors in `/admin` (Team 28) | 19 December 2026, when the Privacy page was updated in `/admin` |
+| Access | Releases and repository lead (Senne) | `Janaderouck` (GitHub) and Vercel project owner; editors in `/admin` | never |
+| Updates | Releases and repository lead (Senne) | `Janaderouck` (GitHub) and Vercel project owner | never |
+| Monitoring | Research and testing lead (Senne) | Team 28 members in Vercel Analytics and `/admin` | 19 December 2026, when `script.js` and `view` were checked in the browser Network tab |
+| Backup and restore | Backup and restore lead (Keanu) | Neon / Vercel project owner only | never |
+| Ownership | No organisation role yet — accounts sit with team member `Janaderouck` (coordinated with Keanu) | `Janaderouck` (GitHub) and Vercel project owner | never |
  
 
 <table width="100%"><tr></tr><tr><td>
@@ -109,14 +106,15 @@ a seat came free. Not tested: nobody has tried the reservation form with a scree
 Test it before the library announces the site.
 
 </td></tr></table>
-1. **Transfer accounts to a permanent organisation owner (Ownership):** Right now GitHub, Vercel, Neon and Vercel Blob sit under a student team member's account. If that member leaves, nobody else can update the site or manage secrets.
-2. **Practice a database backup and restore:** A database exists on Neon, but nobody has ever restored a copy on test data. Without testing a restore, accidental data loss cannot be recovered reliably. 
-3. **Complete OpenStreetMap (R11) and Vercel Web Analytics setup + verify live:** Ensure `NEXT_PUBLIC_ANALYTICS=vercel` is enabled in Vercel, the OpenStreetMap iframe is live on `/contact`, and `/privacy` documents both services clearly. 
-4. **Screen reader test on a phone (open item from `docs/test-report.md`):** Nobody has tested the booking form with VoiceOver or TalkBack on a phone. A user who relies on a screen reader may miss whether a time slot is full or how many seats remain. 
-5. **Slow mobile network testing (open item from `docs/test-report.md`):** Testing on a weak mobile connection has not been done yet, so slow form submissions could confuse users or cause accidental retries. 
-6. **Any remaining `not yet` requirements from `docs/requirements.md`:**
 
-- **What does not work yet, or could break:** Bookings use test data only; no real e-mails are sent. OpenStreetMap's embedded map depends on volunteer-run servers with no SLA. Vercel Hobby Analytics keeps only 1 month of aggregated data and pauses collection after a 3-day grace period if the 50,000 events/month limit is reached. 
+1. **Transfer accounts to a permanent organisation owner (Ownership):** Right now GitHub, Vercel, Neon and Vercel Blob sit under a student team member's account (`Janaderouck`). If that member leaves, nobody else can update the site or manage secrets.
+2. **Practice a database backup and restore:** A database exists on Neon, but nobody has ever restored a copy on test data. Without testing a restore, accidental data loss cannot be recovered reliably.
+3. **Screen reader test on a phone (open item from `docs/test-report.md`):** Nobody has tested the booking form with VoiceOver or TalkBack on a phone. A user who relies on a screen reader may miss whether a time slot is full or how many seats remain.
+4. **Slow mobile network testing (open item from `docs/test-report.md`):** Testing on a weak mobile connection has not been done yet, so slow form submissions could confuse users or cause accidental retries.
+5. **Automated confirmation e-mails:** Left out because this is a practice project using made-up details and no real e-mails are sent. Students only see their confirmation on screen after submitting.
+6. **Real-time seat availability per time slot:** The booking form validates input and stores `groupSize`, but does not yet automatically subtract booked seats from the room's capacity across overlapping bookings.
+
+- **What does not work yet, or could break:** Bookings use test data only; no real e-mails are sent. OpenStreetMap's embedded map depends on volunteer-run servers with no SLA. Vercel Hobby Analytics keeps only 1 month of aggregated data and pauses collection after a 3-day grace period if the 50,000 events/month limit is reached.
 - **What to do about it:** Keep the plain-text address and fallback link on `/contact` so visitors can still find the location if the map is down. Do a monthly manual test booking on the live site to confirm the form still works, and schedule a screen-reader check before any real student launch.
  
 
@@ -132,9 +130,9 @@ before an event, do the reservation task yourself on the live site.
 
 </td></tr></table>
 
-- **Bookings saved per week**, read in `/admin` → **Bookings** every week. With **0** bookings for **2**consecutive weeks during the academic term, complete the booking task yourself on the live site to make sure the form is not broken.
-- **Visits to `/study-rooms` and `/study-rooms/<slug>`**, read in Vercel's **Analytics** tab every month. If visits drop by **50%** or more from one month to the next, check that the home page and navigation bar links still work and that the site is live.
-- **Broken or outdated room/facility pages**, checked by opening `/study-rooms`, `/facilities`and `/contact` once a month on a phone. If **1** or more links return a 404 or missing map, open a fix pull request immediately.
+- **Bookings saved per week**, read in `/admin` → **Bookings** every week. With **0** bookings for **2** consecutive weeks during the academic term, complete the booking task yourself on the live site to make sure the form is not broken.
+- **Visits to `/rooms` and `/rooms/<slug>`**, read in Vercel's **Analytics** tab every month. If visits drop by **50%** or more from one month to the next, check that the home page and navigation bar links still work and that the site is live.
+- **Broken or outdated room/facility pages**, checked by opening `/rooms`, `/facilities/<slug>` and `/contact` once a month on a phone. If **1** or more links return a 404 or missing map, open a fix pull request immediately.
  
 
 How to run, change and deploy the site safely:
@@ -152,8 +150,6 @@ member has tried it on the preview.
 </td></tr></table>
 
 - On your own computer: `docs/guides/local-setup.md`.
-- **How a change goes live:** A change to the code goes live through a branch and a pull request with its preview and its AI note. Its author waits for the starter's checks, reads what they say, and merges it into `main`.
- 
 - A change reaches the live site through `main`. Never use Vercel's "Promote to Production": use
   Redeploy, and check that the build log shows `MIGRATIONS: verified committed migrations`.
 - **How a change goes live:** A change to the code goes live through a branch and a pull request
@@ -161,6 +157,6 @@ member has tried it on the preview.
   and merges it into `main`.
 - **How we go back:** To go back to the version before, use **Revert** on the merged pull request on
   GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its
-  build runs. A revert leaves the database as it is: a migration that has already run stays.
-- **How we go back:** To go back to the version before, use **Revert** on the merged pull request on GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its build runs. Never use Vercel's **Instant Rollback** for this: it runs no build. A revert leaves the database as it is: a migration that has already run stays.
+  build runs. Never use Vercel's **Instant Rollback** for this: it runs no build. A revert leaves
+  the database as it is: a migration that has already run stays.
  

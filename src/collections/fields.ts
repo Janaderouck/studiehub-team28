@@ -23,7 +23,8 @@ export const slug: Field = {
   index: true,
   validate: slugFormat,
   admin: {
-    description: 'The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.',
+    description:
+      'The last part of the web address, for example quiet-study-room. Use lowercase letters, digits and hyphens.',
   },
 }
 
@@ -50,7 +51,7 @@ export const price: Field = {
   min: 0,
 }
 
-// Places and group sizes count people or bicycles, so 1.5 or 0 makes no sense.
+// Places and group sizes count people., so 1.5 or 0 makes no sense.
 export const positiveInteger: NumberFieldSingleValidation = (value) => {
   if (Number.isInteger(value) && Number(value) > 0) {
     return true

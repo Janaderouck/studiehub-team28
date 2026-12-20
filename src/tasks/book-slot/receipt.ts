@@ -1,4 +1,4 @@
-// The confirmation link after a booking: /clinics/<slug>/booked?ref=<booking id>.<signature>.
+// The confirmation link after a booking: /rooms/<slug>/booked?ref=<booking id>.<signature>.
 //
 // WHY a signature: the confirmation page reads the booking to show its clinic and time. If the link
 // held only the booking's number, anyone could type other numbers and learn when other people booked.
@@ -8,7 +8,8 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 
 function signature(id: number): string {
   const secret = process.env.PAYLOAD_SECRET
-  if (!secret) throw new Error('PAYLOAD_SECRET is not set, so booking confirmations cannot be signed.')
+  if (!secret)
+    throw new Error('PAYLOAD_SECRET is not set, so booking confirmations cannot be signed.')
   // HMAC-SHA256, shortened to 32 characters: still far too many to guess.
   return createHmac('sha256', secret).update(String(id)).digest('hex').slice(0, 32)
 }

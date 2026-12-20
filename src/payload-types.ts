@@ -92,6 +92,15 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    facilities: {
+      rooms: 'clinics';
+    };
+    locations: {
+      rooms: 'clinics';
+    };
+    'room-types': {
+      rooms: 'clinics';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -226,7 +235,7 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example quiet-study-room. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   intro?: string | null;
@@ -256,7 +265,7 @@ export interface Clinic {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example quiet-study-room. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
@@ -281,6 +290,9 @@ export interface Clinic {
     hasNextPage?: boolean;
     totalDocs?: number;
   };
+  facilities?: (number | Facility)[] | null;
+  location?: (number | null) | Location;
+  roomType?: (number | null) | RoomType;
   updatedAt: string;
   createdAt: string;
 }
@@ -293,7 +305,7 @@ export interface TimeSlot {
   clinic: number | Clinic;
   startsAt: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * How many study sessions can be booked in this time slot. The clinic takes 2.
    */
   places: number;
   label?: string | null;
@@ -318,6 +330,7 @@ export interface Booking {
   name: string;
   email: string;
   note?: string | null;
+  groupSize?: number | null;
   /**
    * The member who was logged in when they booked (members' area only).
    */
@@ -366,10 +379,15 @@ export interface Facility {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example quiet-study-room. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   description?: string | null;
+  rooms?: {
+    docs?: (number | Clinic)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -381,12 +399,17 @@ export interface Location {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example quiet-study-room. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   address: string;
   openingHours?: string | null;
   description?: string | null;
+  rooms?: {
+    docs?: (number | Clinic)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -398,11 +421,16 @@ export interface RoomType {
   id: number;
   name: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example quiet-study-room. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   description?: string | null;
   noiseLevel?: ('silent' | 'quiet' | 'group') | null;
+  rooms?: {
+    docs?: (number | Clinic)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -414,7 +442,7 @@ export interface Announcement {
   id: number;
   title: string;
   /**
-   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   * The last part of the web address, for example quiet-study-room. Use lowercase letters, digits and hyphens.
    */
   slug: string;
   message: string;
@@ -625,6 +653,9 @@ export interface ClinicsSelect<T extends boolean = true> {
   summary?: T;
   capacity?: T;
   timeSlots?: T;
+  facilities?: T;
+  location?: T;
+  roomType?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -650,6 +681,7 @@ export interface BookingsSelect<T extends boolean = true> {
   name?: T;
   email?: T;
   note?: T;
+  groupSize?: T;
   member?: T;
   requestId?: T;
   updatedAt?: T;
@@ -663,6 +695,7 @@ export interface FacilitiesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  rooms?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -676,6 +709,7 @@ export interface LocationsSelect<T extends boolean = true> {
   address?: T;
   openingHours?: T;
   description?: T;
+  rooms?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -688,6 +722,7 @@ export interface RoomTypesSelect<T extends boolean = true> {
   slug?: T;
   description?: T;
   noiseLevel?: T;
+  rooms?: T;
   updatedAt?: T;
   createdAt?: T;
 }
