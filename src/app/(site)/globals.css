@@ -40,29 +40,32 @@
 
 @theme {
   /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
-  --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  --color-ink: #17324D;
+  --color-ink-soft: #425466;
+  --color-canvas: #F5F7FA;
+  --color-line: #CBD5E1;
+  --color-link: #174EA6;
+  --color-focus: #174EA6;
+  --color-blue-tint: #E3EEFF;
 
-  --color-mint: #33dfc8;
-  --color-mint-tint: #b5ebe4;
-  --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
-  --color-coral: #ff6868;
-  --color-coral-tint: #ffb5b5;
-  --color-coral-wash: #fff0f0;
-  --color-yellow: #ffcf11;
-  --color-yellow-tint: #ffeeac;
-  --color-yellow-wash: #fff9df;
+  --color-mint: #2A9D8F;
+  --color-mint-tint: #A8DED6;
+  --color-mint-wash: #E8F7F4;
+
+  --color-purple: #6554C0;
+  --color-purple-tint: #C9C2EF;
+  --color-purple-wash: #F1EFFE;
+
+  --color-coral: #D95D5D;
+  --color-coral-tint: #F2B8B8;
+  --color-coral-wash: #FFF0F0;
+
+  --color-yellow: #D4A017;
+  --color-yellow-tint: #F5E2A3;
+  --color-yellow-wash: #FFF9E6;
 
   /* The site's signature colour: offsets behind framed items, the marker on the current page. */
-  --color-brand: var(--color-mint);
+  --color-brand: #2A9D8F;
 
   /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
   --color-success: var(--color-mint);
@@ -81,11 +84,11 @@
 
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.5;
-  --text-base: 1.0625rem;
+  --text-base: 1rem;
   --text-base--line-height: 1.65;
-  --text-lg: 1.25rem;
+  --text-lg: 1.125rem;
   --text-lg--line-height: 1.55;
-  --text-xl: 1.5rem;
+  --text-xl: 1.375rem;
   --text-xl--line-height: 1.3;
   --text-2xl: 1.875rem;
   --text-2xl--line-height: 1.2;
@@ -104,11 +107,11 @@
   --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Shape */
-  --radius-control: 0.625rem;
-  --radius-frame: 0.875rem;
-  --radius-panel: 1.5rem;
-  --frame-width: 2px;
-  --offset-size: 6px;
+  --radius-control: 0.75rem;
+  --radius-frame: 1rem;
+  --radius-panel: 1.25rem;
+  --frame-width: 1px;
+  --offset-size: 3px;
 
   /* Focus */
   --focus-width: 3px;
@@ -171,13 +174,13 @@
   h3,
   h4 {
     font-family: var(--font-heading);
-    font-weight: 850;
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
   h1 {
-    font-weight: 900;
+    font-weight: 800;
   }
 
   /* Links are blue AND underlined: colour alone is not enough for everyone to spot a link. */

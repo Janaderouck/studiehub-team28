@@ -30,7 +30,7 @@ export default async function HomePage() {
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
   return (
-    <div className="grid gap-section pt-6 sm:pt-10">
+    <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 pb-16 pt-8 sm:gap-16 sm:px-6 sm:pt-12 lg:px-8">
       <Hero
         title={home?.title ?? SITE_NAME}
         text={home?.intro}
@@ -42,15 +42,25 @@ export default async function HomePage() {
         }
       />
 
-      <section aria-labelledby="clinic" className="grid gap-block">
-        <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
+      <section
+        aria-labelledby="clinic"
+        className="grid items-start gap-8 lg:grid-cols-2"
+      >
+        <div className="grid content-start gap-5 rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-10">
           <Badge tone="coral">Let us fix it</Badge>
-          <h2 id="clinic" className="text-2xl">Repair clinic</h2>
+          <h2 id="clinic" className="text-2xl font-bold tracking-tight sm:text-3xl">
+           Repair clinic
+          </h2>
           {clinic ? (
             <>
               <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
               <p>{clinic.summary}</p>
-              <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
+              <ButtonLink
+                href={`/clinics/${clinic.slug}`}
+                className="w-full justify-center sm:w-fit"
+              >
+                Book a time slot
+              </ButtonLink>
             </>
           ) : (
             <>
