@@ -47,7 +47,7 @@ export default async function HomePage() {
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
 
   return (
-    <div className="grid gap-section pt-6 sm:pt-10">
+    <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 pb-16 pt-8 sm:gap-16 sm:px-6 sm:pt-12 lg:px-8">
       <Hero
         title={home?.title ?? SITE_NAME}
         text={home?.intro}
@@ -59,20 +59,21 @@ export default async function HomePage() {
         }
       />
 
-      {announcements.length > 0 && (
-        <section aria-labelledby="announcements" className="grid gap-3">
-          <h2 id="announcements" className="text-2xl">
-            Announcements
-          </h2>
-          {announcements.map((announcement) => (
-            <Notice key={announcement.id}>
-              <p className="font-semibold">{announcement.title}</p>
-              {announcement.message && <p>{announcement.message}</p>}
-            </Notice>
-          ))}
-        </section>
-      )}
-
+    
+    {announcements.length > 0 && (
+  <section aria-labelledby="announcements" className="grid gap-3">
+    <h2 id="announcements" className="text-2xl">
+      Announcements
+    </h2>
+    {announcements.map((announcement) => (
+      <Notice key={announcement.id}>
+        <p className="font-semibold">{announcement.title}</p>
+        {announcement.message && <p>{announcement.message}</p>}
+      </Notice>
+    ))}
+  </section>
+)}
+      
       <section aria-labelledby="clinic" className="grid gap-block">
         <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
           <Badge tone="coral">Book a spot</Badge>
@@ -85,7 +86,10 @@ export default async function HomePage() {
                 {clinic.name} · {formatWhen(clinic)}
               </p>
               <p>{clinic.summary}</p>
-              <ButtonLink href={`/rooms/${clinic.slug}`} className="w-fit">
+              <ButtonLink
+                href={`/clinics/${clinic.slug}`}
+                className="w-full justify-center sm:w-fit"
+              >
                 Book a time slot
               </ButtonLink>
             </>
