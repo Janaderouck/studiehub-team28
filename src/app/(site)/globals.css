@@ -9,38 +9,41 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Colour: StudieHub eigen palet (warm, rustig & goed contrast) */
-  --color-ink: #1b2a2f;          /* Diep donkergroen-grijs voor tekst en randen */
-  --color-ink-soft: #4e6268;     /* Zachtere tekstkleur */
-  --color-canvas: #fbf8f1;       /* Warme crèmekleurige achtergrond i.p.v. spierwit */
-  --color-line: #d9d2c5;         /* Zachte randkleur */
-  --color-link: #1d5b4e;         /* Donkergroen voor links */
-  --color-focus: #1d5b4e;        /* Focus ring (blijft duidelijk zichtbaar!) */
-  --color-blue-tint: #f0ece2;    /* Subtiele achtergrond voor secundaire blokken */
+  /* Colour: StudieHub fris & modern blauw palet */
+  --color-ink: #102a43;          /* Helder donkerblauw voor tekst en randen */
+  --color-ink-soft: #486581;     /* Zachtere blauwgrijze tekst */
+  --color-canvas: #f8fafc;       /* Frisse, lichte achtergrond */
+  --color-line: #d9e2ec;         /* Zachte randkleur */
+  --color-link: #0f62fe;         /* Helder kobaltblauw voor links */
+  --color-focus: #0f62fe;        /* Duidelijke focus-ring */
+  --color-blue-tint: #eaf2ff;    /* Luchtige lichtblauwe tint */
 
-  --color-mint: #d9a036;         /* Warm okergeel (vervangt felle mint) */
-  --color-mint-tint: #f2dfb6;
-  --color-mint-wash: #f6efe0;    /* Zachte warme hero-achtergrond */
-  --color-purple: #2f5d50;       /* Salie/bosgroen (o.a. schaduw achter de hero-foto) */
-  --color-purple-tint: #cfe0da;
-  --color-purple-wash: #edf3f1;
-  --color-coral: #c85a44;        /* Terracotta */
-  --color-coral-tint: #f0c9bf;
-  --color-coral-wash: #fcf0ed;
-  --color-yellow: #d9a036;       /* Warm goudgeel */
-  --color-yellow-tint: #f5e1b5;
-  --color-yellow-wash: #fdf7ea;
+  --color-mint: #2dd4bf;         /* Fris turkoois */
+  --color-mint-tint: #99f6e4;
+  --color-mint-wash: #e0f7fa;    /* Frisse, lichte achtergrond */
 
-  /* The site's signature colour: offsets behind framed items, the marker on the current page. */
-  --color-brand: var(--color-yellow);
+  --color-purple: #6366f1;       /* Levendig indigo */
+  --color-purple-tint: #c7d2fe;
+  --color-purple-wash: #eef2ff;
 
-  /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
+  --color-coral: #0ea5e9;        /* Oceaanblauw i.p.v. rood (voor kaart-schaduwen) */
+  --color-coral-tint: #bae6fd;
+  --color-coral-wash: #f0f9ff;
+
+  --color-yellow: #facc15;       /* Zonnig geel */
+  --color-yellow-tint: #fef08a;
+  --color-yellow-wash: #fefce8;
+
+  /* De signatuurkleur van de site: schaduwen en markering op het actieve menu-item */
+  --color-brand: #38bdf8;        /* Fris hemelsblauw */
+
+  /* States: foutmeldingen blijven rood zodat ze duidelijk opvallen */
   --color-success: var(--color-mint);
   --color-success-wash: var(--color-mint-wash);
   --color-warning: var(--color-yellow);
   --color-warning-wash: var(--color-yellow-wash);
-  --color-error: var(--color-coral);
-  --color-error-wash: var(--color-coral-wash);
+  --color-error: #e11d48;
+  --color-error-wash: #fff1f2;
   --color-info: var(--color-link);
   --color-info-wash: var(--color-blue-tint);
 
@@ -74,11 +77,11 @@
   --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Shape */
-  --radius-control: 0.625rem;
-  --radius-frame: 0.875rem;
+  --radius-control: 0.75rem;
+  --radius-frame: 1rem;
   --radius-panel: 1.5rem;
-  --frame-width: 2px;
-  --offset-size: 6px;
+  --frame-width: 1.5px;
+  --offset-size: 4px;
 
   /* Focus */
   --focus-width: 3px;
