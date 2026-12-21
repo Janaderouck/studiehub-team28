@@ -4,68 +4,35 @@
  * To restyle your own site, change these values first. Every component reads them, so one change here
  * reaches every page. Tailwind CSS reads the @theme block below and turns each token into classes:
  * --color-ink gives text-ink, bg-ink and border-ink; --spacing-section gives py-section; and so on.
- *
- *   Example 1, change the accent: the solid offset behind framed items and the marker on the page you
- *   are on use --color-brand. Make it coral instead of mint:
- *       --color-brand: var(--color-coral);
- *
- *   Example 2, change the heading font: in src/app/(site)/layout.tsx, load a second font from
- *   next/font/google (for example Fraunces, with variable: '--font-fraunces'), add its .variable to the
- *   <html> className next to the first, then here:
- *       --font-heading: var(--font-fraunces), system-ui, serif;
- *
- * What the groups are for:
- * - Colour. The colours of the course "Building better websites": navy ink for text and frames, a white
- *   canvas, blue for links and the keyboard focus ring, and four bright accents (mint, purple, coral,
- *   yellow) with a lighter "tint" and an even lighter "wash" each. Text on a coloured background stays
- *   navy: the bright accents mark parts and states; they are never the colour of running text, because
- *   most of them are too light to read on white.
- * - States. success, warning, error and info each have a colour and a light background. A state is
- *   never shown by colour alone: there is always a word too ("Error", "Saved").
- * - Type. Hanken Grotesk (SIL Open Font Licence, free to share) for headings and text. The course
- *   itself uses GT Flexa and Atlas Grotesk, but those fonts are bought, and their licence does not
- *   allow giving them away in a template. Hanken Grotesk was already the course's own back-up font.
- *   Headings are very heavy (800 to 900) to echo GT Flexa Black. If the font cannot load, the browser
- *   uses its own system font. Sizes grow by about a quarter per step; the big ones grow with the
- *   window (clamp). --container-reading keeps lines of text short enough to read (about 68 letters).
- * - Space. Related things sit close together (--spacing-stack); separate groups get much more room
- *   (--spacing-section). --spacing-gutter is the room between the content and the edge of the window.
- * - Shape. Rounded corners, thin navy frames, and a SOLID coloured offset to the right and below a
- *   framed item: never a blurred shadow.
- * - Focus. The blue ring around whatever the keyboard is on. It is never removed: people who use a
- *   keyboard need it to see where they are.
  */
 
 @import 'tailwindcss';
 
 @theme {
-  /* Colour: the course palette */
-  --color-ink: #17324D;
-  --color-ink-soft: #425466;
-  --color-canvas: #F5F7FA;
-  --color-line: #CBD5E1;
-  --color-link: #174EA6;
-  --color-focus: #174EA6;
-  --color-blue-tint: #E3EEFF;
+  /* Colour: StudieHub eigen palet (warm, rustig & goed contrast) */
+  --color-ink: #1b2a2f;          /* Diep donkergroen-grijs voor tekst en randen */
+  --color-ink-soft: #4e6268;     /* Zachtere tekstkleur */
+  --color-canvas: #fbf8f1;       /* Warme crèmekleurige achtergrond i.p.v. spierwit */
+  --color-line: #d9d2c5;         /* Zachte randkleur */
+  --color-link: #1d5b4e;         /* Donkergroen voor links */
+  --color-focus: #1d5b4e;        /* Focus ring (blijft duidelijk zichtbaar!) */
+  --color-blue-tint: #f0ece2;    /* Subtiele achtergrond voor secundaire blokken */
 
-  --color-mint: #2A9D8F;
-  --color-mint-tint: #A8DED6;
-  --color-mint-wash: #E8F7F4;
-
-  --color-purple: #6554C0;
-  --color-purple-tint: #C9C2EF;
-  --color-purple-wash: #F1EFFE;
-
-  --color-coral: #D95D5D;
-  --color-coral-tint: #F2B8B8;
-  --color-coral-wash: #FFF0F0;
-
-  --color-yellow: #D4A017;
-  --color-yellow-tint: #F5E2A3;
-  --color-yellow-wash: #FFF9E6;
+  --color-mint: #d9a036;         /* Warm okergeel (vervangt felle mint) */
+  --color-mint-tint: #f2dfb6;
+  --color-mint-wash: #f6efe0;    /* Zachte warme hero-achtergrond */
+  --color-purple: #2f5d50;       /* Salie/bosgroen (o.a. schaduw achter de hero-foto) */
+  --color-purple-tint: #cfe0da;
+  --color-purple-wash: #edf3f1;
+  --color-coral: #c85a44;        /* Terracotta */
+  --color-coral-tint: #f0c9bf;
+  --color-coral-wash: #fcf0ed;
+  --color-yellow: #d9a036;       /* Warm goudgeel */
+  --color-yellow-tint: #f5e1b5;
+  --color-yellow-wash: #fdf7ea;
 
   /* The site's signature colour: offsets behind framed items, the marker on the current page. */
-  --color-brand: #2A9D8F;
+  --color-brand: var(--color-yellow);
 
   /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
   --color-success: var(--color-mint);
@@ -84,11 +51,11 @@
 
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.5;
-  --text-base: 1rem;
+  --text-base: 1.0625rem;
   --text-base--line-height: 1.65;
-  --text-lg: 1.125rem;
+  --text-lg: 1.25rem;
   --text-lg--line-height: 1.55;
-  --text-xl: 1.375rem;
+  --text-xl: 1.5rem;
   --text-xl--line-height: 1.3;
   --text-2xl: 1.875rem;
   --text-2xl--line-height: 1.2;
@@ -107,11 +74,11 @@
   --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Shape */
-  --radius-control: 0.75rem;
-  --radius-frame: 1rem;
-  --radius-panel: 1.25rem;
-  --frame-width: 1px;
-  --offset-size: 3px;
+  --radius-control: 0.625rem;
+  --radius-frame: 0.875rem;
+  --radius-panel: 1.5rem;
+  --frame-width: 2px;
+  --offset-size: 6px;
 
   /* Focus */
   --focus-width: 3px;
@@ -143,7 +110,7 @@
   --color-ring: var(--color-focus);
 }
 
-/* A framed item: a thin navy frame, rounded corners and a solid offset (offset-mint, offset-purple...). */
+/* A framed item: a thin frame, rounded corners and a solid offset (offset-mint, offset-purple...). */
 @utility framed {
   border: var(--frame-width) solid var(--color-ink);
   border-radius: var(--radius-frame);
@@ -174,16 +141,16 @@
   h3,
   h4 {
     font-family: var(--font-heading);
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-weight: 850;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
   h1 {
-    font-weight: 800;
+    font-weight: 900;
   }
 
-  /* Links are blue AND underlined: colour alone is not enough for everyone to spot a link. */
+  /* Links are coloured AND underlined: colour alone is not enough for everyone to spot a link. */
   a {
     color: var(--color-link);
     text-decoration-line: underline;
