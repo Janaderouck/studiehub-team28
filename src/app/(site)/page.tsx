@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic'
 
 // The home page's picture, from the media library. To use another one, upload it in /admin and put
 // its file name here.
-const HOME_IMAGE = 'studyroom'
+const HOME_IMAGE = 'study-room.jpg'
 
 export default async function HomePage() {
   const payload = await getPayload({ config })
@@ -98,10 +98,7 @@ export default async function HomePage() {
                 {clinic.name} · {formatWhen(clinic)}
               </p>
               <p>{clinic.summary}</p>
-              <ButtonLink
-                href={`/clinics/${clinic.slug}`}
-                className="w-full justify-center sm:w-fit"
-              >
+              <ButtonLink href={`/rooms/${clinic.slug}`} className="w-full justify-center sm:w-fit">
                 Book a time slot
               </ButtonLink>
             </>
