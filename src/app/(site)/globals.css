@@ -4,73 +4,46 @@
  * To restyle your own site, change these values first. Every component reads them, so one change here
  * reaches every page. Tailwind CSS reads the @theme block below and turns each token into classes:
  * --color-ink gives text-ink, bg-ink and border-ink; --spacing-section gives py-section; and so on.
- *
- *   Example 1, change the accent: the solid offset behind framed items and the marker on the page you
- *   are on use --color-brand. Make it coral instead of mint:
- *       --color-brand: var(--color-coral);
- *
- *   Example 2, change the heading font: in src/app/(site)/layout.tsx, load a second font from
- *   next/font/google (for example Fraunces, with variable: '--font-fraunces'), add its .variable to the
- *   <html> className next to the first, then here:
- *       --font-heading: var(--font-fraunces), system-ui, serif;
- *
- * What the groups are for:
- * - Colour. The colours of the course "Building better websites": navy ink for text and frames, a white
- *   canvas, blue for links and the keyboard focus ring, and four bright accents (mint, purple, coral,
- *   yellow) with a lighter "tint" and an even lighter "wash" each. Text on a coloured background stays
- *   navy: the bright accents mark parts and states; they are never the colour of running text, because
- *   most of them are too light to read on white.
- * - States. success, warning, error and info each have a colour and a light background. A state is
- *   never shown by colour alone: there is always a word too ("Error", "Saved").
- * - Type. Hanken Grotesk (SIL Open Font Licence, free to share) for headings and text. The course
- *   itself uses GT Flexa and Atlas Grotesk, but those fonts are bought, and their licence does not
- *   allow giving them away in a template. Hanken Grotesk was already the course's own back-up font.
- *   Headings are very heavy (800 to 900) to echo GT Flexa Black. If the font cannot load, the browser
- *   uses its own system font. Sizes grow by about a quarter per step; the big ones grow with the
- *   window (clamp). --container-reading keeps lines of text short enough to read (about 68 letters).
- * - Space. Related things sit close together (--spacing-stack); separate groups get much more room
- *   (--spacing-section). --spacing-gutter is the room between the content and the edge of the window.
- * - Shape. Rounded corners, thin navy frames, and a SOLID coloured offset to the right and below a
- *   framed item: never a blurred shadow.
- * - Focus. The blue ring around whatever the keyboard is on. It is never removed: people who use a
- *   keyboard need it to see where they are.
  */
 
 @import 'tailwindcss';
 
 @theme {
-  /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
-  --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  /* Colour: StudieHub fris & modern blauw palet */
+  --color-ink: #102a43;          /* Helder donkerblauw voor tekst en randen */
+  --color-ink-soft: #486581;     /* Zachtere blauwgrijze tekst */
+  --color-canvas: #f8fafc;       /* Frisse, lichte achtergrond */
+  --color-line: #d9e2ec;         /* Zachte randkleur */
+  --color-link: #0f62fe;         /* Helder kobaltblauw voor links */
+  --color-focus: #0f62fe;        /* Duidelijke focus-ring */
+  --color-blue-tint: #eaf2ff;    /* Luchtige lichtblauwe tint */
 
-  --color-mint: #33dfc8;
-  --color-mint-tint: #b5ebe4;
-  --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
-  --color-coral: #ff6868;
-  --color-coral-tint: #ffb5b5;
-  --color-coral-wash: #fff0f0;
-  --color-yellow: #ffcf11;
-  --color-yellow-tint: #ffeeac;
-  --color-yellow-wash: #fff9df;
+  --color-mint: #2dd4bf;         /* Fris turkoois */
+  --color-mint-tint: #99f6e4;
+  --color-mint-wash: #e0f7fa;    /* Frisse, lichte achtergrond */
 
-  /* The site's signature colour: offsets behind framed items, the marker on the current page. */
-  --color-brand: var(--color-mint);
+  --color-purple: #6366f1;       /* Levendig indigo */
+  --color-purple-tint: #c7d2fe;
+  --color-purple-wash: #eef2ff;
 
-  /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
+  --color-coral: #0ea5e9;        /* Oceaanblauw i.p.v. rood (voor kaart-schaduwen) */
+  --color-coral-tint: #bae6fd;
+  --color-coral-wash: #f0f9ff;
+
+  --color-yellow: #facc15;       /* Zonnig geel */
+  --color-yellow-tint: #fef08a;
+  --color-yellow-wash: #fefce8;
+
+  /* De signatuurkleur van de site: schaduwen en markering op het actieve menu-item */
+  --color-brand: #38bdf8;        /* Fris hemelsblauw */
+
+  /* States: foutmeldingen blijven rood zodat ze duidelijk opvallen */
   --color-success: var(--color-mint);
   --color-success-wash: var(--color-mint-wash);
   --color-warning: var(--color-yellow);
   --color-warning-wash: var(--color-yellow-wash);
-  --color-error: var(--color-coral);
-  --color-error-wash: var(--color-coral-wash);
+  --color-error: #e11d48;
+  --color-error-wash: #fff1f2;
   --color-info: var(--color-link);
   --color-info-wash: var(--color-blue-tint);
 
@@ -104,11 +77,11 @@
   --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Shape */
-  --radius-control: 0.625rem;
-  --radius-frame: 0.875rem;
+  --radius-control: 0.75rem;
+  --radius-frame: 1rem;
   --radius-panel: 1.5rem;
-  --frame-width: 2px;
-  --offset-size: 6px;
+  --frame-width: 1.5px;
+  --offset-size: 4px;
 
   /* Focus */
   --focus-width: 3px;
@@ -140,7 +113,7 @@
   --color-ring: var(--color-focus);
 }
 
-/* A framed item: a thin navy frame, rounded corners and a solid offset (offset-mint, offset-purple...). */
+/* A framed item: a thin frame, rounded corners and a solid offset (offset-mint, offset-purple...). */
 @utility framed {
   border: var(--frame-width) solid var(--color-ink);
   border-radius: var(--radius-frame);
@@ -180,7 +153,7 @@
     font-weight: 900;
   }
 
-  /* Links are blue AND underlined: colour alone is not enough for everyone to spot a link. */
+  /* Links are coloured AND underlined: colour alone is not enough for everyone to spot a link. */
   a {
     color: var(--color-link);
     text-decoration-line: underline;

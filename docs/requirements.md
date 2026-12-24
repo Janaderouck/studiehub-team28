@@ -1,9 +1,9 @@
 # Requirements
- 
+
 Written by Senne (research and testing and design and accessibility), with Keanu (informational and transactional tasks) and Jana (content model and data) — Team 28.
- 
+
 What the site must do, written so that someone else can check it. Each requirement expresses a need of our users, and has a check that passes or fails on the live site.
- 
+
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
 | R1 | A student can reserve one seat in an available study room time slot using a name and a test e-mail address (with optional group size and note), and sees a confirmation that the booking is saved. | Booking a study room slot (transactional task, led by Keanu). Sam: "I want to be sure I have a quiet desk before I walk across campus." Staff need to know in advance how many students are coming in each slot. Evidence: to collect by asking five students who study on campus during exam periods. | On `/rooms`, open a study room, pick an open time slot, fill in a made-up name and test e-mail address, and submit: the confirmation says the booking is saved, and the booking is listed in `/admin` under **Bookings** (verified via `/api/course-check?include=team&code=T28-8MVS`). | passed (19 December 2026) |
