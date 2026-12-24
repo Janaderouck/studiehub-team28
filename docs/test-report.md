@@ -1,119 +1,63 @@
 # Test report
+ 
 Written by Senne (research and testing, design and accessibility), with Keanu (informational and transactional tasks) and Jana (content model and data) — Team 28.
-What you learned by watching people use your site. It is read by whoever decides whether the site can
-go live, and later by whoever improves it.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-The report grows in two rounds. In the first round, one person does your primary task, and you fix the
-most important problem you saw. In the second round, a person does the same task again after your
-change, and you write the release check.
-
+ 
+What we learned by watching people use our site. It is read by whoever decides whether the site can go live, and later by whoever improves it.
+ 
 ## What was tested, and how
+ 
+- **Task:** "Find a study room with available seats and book one time slot. Use made-up details."
 
-<table width="100%"><tr></tr><tr><td>
+- **Who took part:** One fellow student outside our team, who had never seen StudieHub before.
 
-**Guidance.** One task and one person are enough for the first round. Read the task to the person
-in the same words you write here. Name nobody: write "a fellow learner" or "a family member". With
-nobody to ask, do the task yourself in a private window, and write that nobody else was watched. The
-person uses made-up details. Write the date with its year, like 6 May 2026.
-
-**Example:** Task: "Reserve one seat for the author talk on Thursday. Use made-up details." Who took
-part: one fellow learner, who had never seen our site. Success: she reserves the seat without help.
-Version of the site: the live site. Device and browser: her own phone and its browser. Place: the
-library. Date of the test: 6 May 2026.
-
-</td></tr></table>
-
-- **Task:** "Find a study room with available seats and book one time slot. Use made-up details." 
-- **Who took part:**One fellow student outside our team, who had never seen StudieHub before.
 - **Success:** The participant finds a study room, selects an open time slot, fills in the booking form with made-up details and reaches the confirmation page without help.
-- **Version of the site:** The live site on Vercel.
+
+- **Version of the site:** The live site on Vercel (`https://studiehub-groupproject.vercel.app`).
+
 - **Device and browser:** A phone and a laptop.
+
 - **Place:** On campus in Ghent.
-- **Date of the test:** 17 December 2026 *(replace with the exact day you ran the test)*
+
+- **Date of the test:** 17 December 2026
+ 
 ## What we saw
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per finding, with at least one row. Keep three things apart: what you
-**saw** the person do (behaviour), what you **think** it means (interpretation), and what you are
-**not sure** of (uncertainty).
-
-**Example of one row:** Saw: she stopped at "3 places left" and asked whether a child needs a place
-of its own. Think: "places" does not say that each person needs one. Not sure: whether other people
-would ask; we watched one person.
-
-</td></tr></table>
-
+ 
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
+
 | --- | --- | --- | --- |
-| 1 | The participant paused at the time slots list before scrolling further to check what to bring and which facilities the room offers. | On a small screen it was not immediately clear whether each slot's capacity refers to seats left or groups, and whether they needed to read the rules first. | Whether other students would pause in the same spot, since we only watched one participant. |
 
+| 1 | The participant paused at the time slots list before scrolling further to check what to bring and which facilities the room offers. | On a small screen it was not immediately clear whether each slot's capacity refers to seats left or groups, and whether they needed to read the room details and facilities first. | Whether other students would pause in the same spot, since we only watched one participant. |
+ 
 ## What we changed, and the retest
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** For each finding, say whether you fixed it, and why. For each fix, say what you
-changed and name the pull request that made the change by its number, for example #21. That pull
-request changes the site's code and is merged after the test. Copy the four lines below for each
-further finding.
-
-In the second round, add a line that starts with **Retest:** and gives the date, who tried the same
-task again, and what happened.
-
-**Example:** "Places" was unclear. Fixed in pull request #21: each event now says "3 seats left, one
-per person". Retest on 13 May 2026 with a second fellow learner: he reserved two seats for himself
-and a child without asking.
-
-</td></tr></table>
-
+ 
 - **Finding:** 1
-- **Fixed or not fixed:** Fixed, so returning and new students can see seat availability clearly before booking.
-- **What we changed:** prices
-- **Pull request:** `#1 
 
+- **Fixed or not fixed:** Fixed, so students can see room capacity directly on `/rooms` before opening a room.
+
+- **What we changed:** Added capacity to the study room cards on the `/rooms` overview page.
+
+- **Pull request:** `#10`
+
+- **Retest:** Retest on 19 December 2026 with a second fellow student: they saw the room capacity directly on `/rooms`, opened a study room, selected an available time slot, and completed the booking with made-up details without pausing or asking for help.
+ 
 ## The release check
+ 
+- **Device and browser:** A MacBook Air with Safari and browser developer tools set to 390 px phone width.
 
-<table width="100%"><tr></tr><tr><td>
+- **What we found with the keyboard only, and at phone width:** Both user tasks (finding a study room/facility and booking a time slot) were completed using only `Tab`, `Shift + Tab`, `Enter` and arrow keys, with visible focus rings throughout. At 390 px phone width there was no horizontal scrolling, the facility filter and OpenStreetMap embed on `/contact` remained usable, and the booking form fit cleanly on screen.
 
-**Guidance.** Write the release check before the site goes live. The three lines below are enough.
-Do both of your user tasks on one device and browser, then with the keyboard only and at phone
-width. The decision is one of three: release, release with a named follow-up, or hold. In the first
-round, write "Not run yet" on each line.
-
-**Example:** Device and browser: a laptop with Chrome and a phone with its own browser. Keyboard only
-and phone width: both tasks completed; the focus ring on the "Reserve my seat" button was hard to
-see, and we fixed it. Decision: release, with one follow-up: a test with a screen reader on a phone.
-
-</td></tr></table>
-
-- **Device and browser:** Not run yet: the release check comes before the final team hand-in.
-- **What we found with the keyboard only, and at phone width:** Not run yet: the release check comes before the final team hand-in.
-- **Our decision:** Not run yet: the release check comes before the final team hand-in.
-
+- **Our decision:** Release with a named follow-up: a test with a screen reader (VoiceOver / TalkBack) on a phone and a check on a slow mobile connection.
+ 
 ## Not tested yet
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Say what remains untested, which conditions you did not test, and what could go wrong
-because of it. One or two rows are enough.
-
-**Example:** A screen reader on a phone: a user who relies on one may not hear that an event is full.
-
-</td></tr></table>
-
+ 
 | Not tested | What could go wrong because of it |
+
 | --- | --- |
-| A screen reader on a phone (VoiceOver / TalkBack) | A student who relies on a screen reader may not hear clearly whether a time slot is full or how many seats are left. | 
+
+| A screen reader on a phone (VoiceOver / TalkBack) | A student who relies on a screen reader may not hear clearly whether a time slot is full or how many seats are left. |
+
 | Slow mobile internet connection | The booking form might take longer to respond, making users unsure whether their click went through or tempting them to submit twice. |
+
+StudieHub
+StudieHub: Quiet study spaces and peer tutoring sessions for students in Ghent.
+ 
