@@ -53,27 +53,39 @@ export default async function HomePage() {
         text={home?.intro}
         image={imageFrom(picture)}
         actions={
-          <ButtonLink href={clinic ? `/rooms/${clinic.slug}` : '/rooms'} size="lg">
-            Study rooms
-          </ButtonLink>
+          <>
+            <ButtonLink
+              href={clinic ? `/rooms/${clinic.slug}` : '/rooms'}
+              size="lg"
+              className="border-2 border-brand bg-brand text-ink hover:border-white hover:bg-white"
+            >
+              Study rooms
+            </ButtonLink>
+            <ButtonLink
+              href="/about"
+              size="lg"
+              className="border-2 border-white bg-white text-ink hover:bg-yellow-tint"
+            >
+              How booking works
+            </ButtonLink>
+          </>
         }
       />
 
-    
-    {announcements.length > 0 && (
-  <section aria-labelledby="announcements" className="grid gap-3">
-    <h2 id="announcements" className="text-2xl">
-      Announcements
-    </h2>
-    {announcements.map((announcement) => (
-      <Notice key={announcement.id}>
-        <p className="font-semibold">{announcement.title}</p>
-        {announcement.message && <p>{announcement.message}</p>}
-      </Notice>
-    ))}
-  </section>
-)}
-      
+      {announcements.length > 0 && (
+        <section aria-labelledby="announcements" className="grid gap-3">
+          <h2 id="announcements" className="text-2xl">
+            Announcements
+          </h2>
+          {announcements.map((announcement) => (
+            <Notice key={announcement.id}>
+              <p className="font-semibold">{announcement.title}</p>
+              {announcement.message && <p>{announcement.message}</p>}
+            </Notice>
+          ))}
+        </section>
+      )}
+
       <section aria-labelledby="clinic" className="grid gap-block">
         <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
           <Badge tone="coral">Book a spot</Badge>
@@ -86,10 +98,7 @@ export default async function HomePage() {
                 {clinic.name} · {formatWhen(clinic)}
               </p>
               <p>{clinic.summary}</p>
-              <ButtonLink
-                href={`/clinics/${clinic.slug}`}
-                className="w-full justify-center sm:w-fit"
-              >
+              <ButtonLink href={`/rooms/${clinic.slug}`} className="w-full justify-center sm:w-fit">
                 Book a time slot
               </ButtonLink>
             </>
